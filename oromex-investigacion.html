@@ -1,0 +1,1719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Protocolo de Investigación de Mercados OROMEX · UFI · Negocios Internacionales 401. Cuestionario en línea y tabulación estadística en vivo.">
+  <meta name="theme-color" content="#0B2239">
+  <title>OROMEX · Investigación de Mercados y Escalamiento | UFI</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B2239'/%3E%3Ccircle cx='32' cy='32' r='17' fill='none' stroke='%23D9A43B' stroke-width='7'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ==========================================================
+       1. Sistema de diseño OROMEX
+       ========================================================== */
+    :root {
+      --navy: #0B2239;
+      --navy-2: #123A5E;
+      --navy-3: #1B4A78;
+      --navy-4: #2A6499;
+      --gold: #D9A43B;
+      --gold-2: #F0C060;
+      --gold-soft: #FBF3E1;
+      --bg: #F2F4F8;
+      --surface: #FFFFFF;
+      --surface-2: #F8FAFC;
+      --text: #16202F;
+      --body: #2C3A4D;
+      --muted: #5A6A80;
+      --border: #E2E8F0;
+      --border-2: #CBD5E1;
+      --ok: #1B8A5A;
+      --ok-soft: #E6F5EE;
+      --warn: #B7791F;
+      --warn-soft: #FDF3DC;
+      --danger: #B42318;
+      --danger-soft: #FDECEA;
+      --info: #1D6FB8;
+      --info-soft: #E7F1FB;
+      --radius: 14px;
+      --radius-sm: 10px;
+      --shadow-sm: 0 1px 2px rgba(11, 34, 57, .06), 0 1px 3px rgba(11, 34, 57, .08);
+      --shadow-md: 0 6px 18px rgba(11, 34, 57, .08), 0 2px 6px rgba(11, 34, 57, .05);
+      --shadow-lg: 0 18px 40px rgba(11, 34, 57, .16);
+      --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+    }
+    img, svg { max-width: 100%; height: auto; }
+    h1, h2, h3, h4 { line-height: 1.25; margin: 0; color: var(--navy); }
+    p { margin: 0 0 12px; color: var(--body); }
+    p:last-child { margin-bottom: 0; }
+    strong { color: var(--text); }
+    a { color: var(--navy-4); }
+    button { font-family: inherit; }
+    ::selection { background: var(--gold-soft); }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+    .i { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: 0 0 auto; }
+    .app-footer { background: var(--navy); color: rgba(255, 255, 255, .78); padding: 22px 0; font-size: .84rem; margin-top: auto; }
+    .app-footer strong { color: #fff; letter-spacing: .05em; }
+    .app-footer .gold { color: var(--gold-2); font-weight: 600; }
+    .app-footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(14px, 3vw, 32px); }
+
+    /* ---------- Cabecera ---------- */
+    .app-header {
+      position: relative; overflow: hidden; color: #fff;
+      background:
+        radial-gradient(900px 380px at 8% -30%, rgba(42, 100, 153, .75) 0%, transparent 60%),
+        linear-gradient(135deg, var(--navy) 0%, var(--navy-2) 100%);
+      border-bottom: 5px solid var(--gold);
+    }
+    .app-header::after {
+      content: ''; position: absolute; right: -90px; top: -120px; width: 340px; height: 340px;
+      border-radius: 50%; border: 42px solid rgba(217, 164, 59, .09); pointer-events: none;
+    }
+    .header-inner {
+      display: flex; flex-wrap: wrap; gap: 18px 28px; align-items: center; justify-content: space-between;
+      padding: clamp(20px, 4vw, 38px) 0;
+    }
+    .brand { display: flex; align-items: center; gap: 16px; min-width: 0; }
+    .brand-logo {
+      width: clamp(48px, 6vw, 66px); height: clamp(48px, 6vw, 66px); flex: 0 0 auto; border-radius: 18px;
+      background: #fff; display: grid; place-items: center; box-shadow: 0 10px 26px rgba(0, 0, 0, .28);
+    }
+    .brand-logo svg { width: 70%; height: 70%; }
+    .brand h1 { color: #fff; font-size: clamp(1.45rem, 4vw, 2.15rem); font-weight: 800; letter-spacing: .07em; }
+    .brand .tagline { color: var(--gold-2); font-weight: 600; font-size: .76rem; letter-spacing: .13em; text-transform: uppercase; margin-top: 2px; }
+    .brand .proj { color: rgba(255, 255, 255, .8); font-size: .9rem; margin-top: 5px; }
+    .meta-card {
+      background: rgba(255, 255, 255, .07); border: 1px solid rgba(255, 255, 255, .12);
+      border-left: 4px solid var(--gold); border-radius: 12px; padding: 14px 18px;
+      font-size: .84rem; line-height: 1.6; width: min(100%, 500px);
+    }
+    .meta-card div { display: flex; gap: 10px; color: rgba(255, 255, 255, .88); }
+    .meta-card strong { color: var(--gold-2); font-weight: 600; flex: 0 0 92px; }
+
+    /* ---------- Barra de pestañas ---------- */
+    .tabs-bar {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(255, 255, 255, .94);
+      -webkit-backdrop-filter: saturate(1.4) blur(10px); backdrop-filter: saturate(1.4) blur(10px);
+      border-bottom: 1px solid var(--border); box-shadow: 0 1px 0 rgba(11, 34, 57, .02);
+    }
+    .tabs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; scroll-snap-type: x proximity; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 8px; padding: 15px 13px 12px;
+      font-size: .86rem; font-weight: 600; color: var(--muted); background: transparent; border: 0;
+      border-bottom: 3px solid transparent; cursor: pointer; white-space: nowrap; scroll-snap-align: start;
+      transition: color .15s, background .15s, border-color .15s; border-radius: 8px 8px 0 0;
+    }
+    .tab:hover { color: var(--navy); background: var(--surface-2); }
+    .tab:focus-visible { outline: 2px solid var(--navy-4); outline-offset: -3px; }
+    .tab.active { color: var(--navy); border-bottom-color: var(--gold); }
+    .tab .num { font-size: .72rem; font-weight: 800; letter-spacing: .04em; background: var(--navy); color: var(--gold-2); border-radius: 5px; padding: 2px 6px; line-height: 1.5; }
+    .tab.active .num { background: var(--gold); color: var(--navy); }
+    .tab .badge { font-size: .72rem; font-weight: 700; background: var(--gold-soft); color: var(--navy); border-radius: 999px; padding: 1px 8px; line-height: 1.6; min-width: 24px; text-align: center; }
+    .tab .badge.zero { background: var(--border); color: var(--muted); }
+
+    /* ---------- Paneles ---------- */
+    .tab-panel { display: none; padding: clamp(18px, 3vw, 34px) 0 56px; scroll-margin-top: 64px; }
+    .tab-panel.active { display: block; animation: fadeUp .35s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+    .page-head { display: flex; flex-wrap: wrap; gap: 16px 24px; align-items: flex-end; justify-content: space-between; margin-bottom: 20px; }
+    .page-head h2 { font-size: clamp(1.35rem, 3vw, 1.8rem); font-weight: 800; letter-spacing: -.01em; }
+    .page-head .lead { margin: 6px 0 0; max-width: 720px; color: var(--muted); font-size: .96rem; }
+    .eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--warn); margin-bottom: 4px; }
+    .page-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+    .sec-num { background: var(--navy); color: var(--gold-2); font-size: .8rem; font-weight: 800; padding: 4px 11px; border-radius: 7px; letter-spacing: .06em; flex: 0 0 auto; }
+    .sec-head h3 { font-size: clamp(1.1rem, 2.4vw, 1.4rem); font-weight: 700; }
+    .sub-title { font-size: 1.05rem; font-weight: 700; margin: 28px 0 12px; display: flex; align-items: center; gap: 10px; }
+    .sub-title::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ---------- Tarjetas y rejillas ---------- */
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow-sm); }
+    .card-pad { padding: clamp(16px, 2.6vw, 26px); }
+    .card-title { font-size: 1.02rem; font-weight: 700; margin-bottom: 10px; }
+    .card-title.gold { color: var(--warn); }
+    .card + .card, .grid-2 + .grid-2, .grid-2 + .card, .card + .grid-2 { margin-top: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; margin-top: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 16px; margin-top: 16px; }
+    .accent-top { border-top: 4px solid var(--navy); }
+    .accent-gold { border-top: 4px solid var(--gold); }
+    .clean-list { padding-left: 20px; margin: 8px 0 0; font-size: .92rem; color: var(--body); }
+    .clean-list li { margin-bottom: 8px; }
+    .clean-list li:last-child { margin-bottom: 0; }
+    .note { font-size: .82rem; color: var(--muted); margin-top: 10px; }
+    .callout { border-left: 4px solid var(--gold); background: var(--gold-soft); padding: 14px 18px; border-radius: 0 12px 12px 0; margin-top: 16px; font-size: .92rem; }
+    .callout.info { border-left-color: var(--info); background: var(--info-soft); }
+    .callout.ok { border-left-color: var(--ok); background: var(--ok-soft); }
+    .callout.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+    .callout p { color: var(--text); }
+
+    /* ---------- Tablas ---------- */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; margin-top: 14px; -webkit-overflow-scrolling: touch; }
+    table.tbl { width: 100%; border-collapse: collapse; font-size: .9rem; background: #fff; }
+    .tbl th { background: var(--navy); color: #fff; padding: 12px 14px; text-align: left; font-weight: 600; font-size: .82rem; letter-spacing: .02em; vertical-align: bottom; }
+    .tbl th small { font-weight: 500; color: rgba(255, 255, 255, .7); font-size: .74rem; }
+    .tbl td { padding: 11px 14px; border-bottom: 1px solid var(--border); color: var(--body); vertical-align: middle; }
+    .tbl tr:last-child td { border-bottom: 0; }
+    .tbl tbody tr:nth-child(even) { background: var(--surface-2); }
+    .tbl .c { text-align: center; }
+    .tbl .r { text-align: right; }
+    .tbl .highlight-row { background: var(--gold-soft) !important; font-weight: 700; color: var(--navy); }
+    .tbl .highlight-row td { color: var(--navy); border-top: 2px solid var(--gold); }
+    .tbl-compact { font-size: .84rem; }
+    .tbl-compact th, .tbl-compact td { padding: 9px 11px; }
+    .tbl .muted { color: var(--muted); font-weight: 400; }
+    .nobrk { white-space: nowrap; }
+
+    /* ---------- Botones ---------- */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 16px;
+      border-radius: 10px; font-weight: 600; font-size: .9rem; border: 1px solid transparent; cursor: pointer;
+      transition: transform .12s, box-shadow .15s, background .15s, border-color .15s; text-decoration: none; line-height: 1.3;
+      min-height: 40px;
+    }
+    .btn:active { transform: translateY(1px); }
+    .btn:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+    .btn svg { width: 16px; height: 16px; flex: 0 0 auto; }
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover:not(:disabled) { background: var(--navy-3); box-shadow: var(--shadow-md); }
+    .btn-gold { background: var(--gold); color: var(--navy); }
+    .btn-gold:hover:not(:disabled) { background: var(--gold-2); box-shadow: var(--shadow-md); }
+    .btn-ghost { background: #fff; border-color: var(--border-2); color: var(--navy); }
+    .btn-ghost:hover:not(:disabled) { border-color: var(--navy-4); background: var(--surface-2); }
+    .btn-light { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .35); color: #fff; }
+    .btn-light:hover { background: rgba(255, 255, 255, .18); }
+    .btn-danger { background: #fff; border-color: #F1B9B4; color: var(--danger); }
+    .btn-danger:hover:not(:disabled) { background: var(--danger-soft); }
+    .btn-sm { padding: 8px 12px; font-size: .82rem; border-radius: 8px; min-height: 36px; }
+    .btn-lg { padding: 13px 22px; font-size: .98rem; }
+    .btn-block { width: 100%; }
+    .btns { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .btns-end { justify-content: flex-end; }
+
+    /* ---------- Inicio ---------- */
+    .hero { margin-bottom: 18px; }
+    .hero h2 { font-size: clamp(1.5rem, 3.6vw, 2.1rem); font-weight: 800; letter-spacing: -.01em; }
+    .hero .lead { margin: 8px 0 14px; max-width: 780px; color: var(--muted); }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 7px; background: #fff; border: 1px solid var(--border); border-radius: 999px; padding: 6px 12px; font-size: .8rem; font-weight: 600; color: var(--navy-2); }
+    .chip svg { width: 14px; height: 14px; color: var(--warn); }
+    .kpi-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 12px; margin: 18px 0; }
+    .kpi-card { background: #fff; border: 1px solid var(--border); border-left: 5px solid var(--gold); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow-sm); }
+    .kpi-number { display: block; font-size: clamp(1.4rem, 3vw, 1.75rem); font-weight: 800; color: var(--navy); letter-spacing: -.02em; line-height: 1.15; }
+    .kpi-label { display: block; font-size: .78rem; font-weight: 600; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .status-flex { display: flex; flex-wrap: wrap; gap: 22px; align-items: center; }
+    .ring { --p: 0%; position: relative; width: 136px; height: 136px; border-radius: 50%; flex: 0 0 auto; background: conic-gradient(var(--gold) var(--p), #E6EBF2 0); display: grid; place-items: center; }
+    .ring::before { content: ''; position: absolute; width: 108px; height: 108px; border-radius: 50%; background: #fff; }
+    .ring-in { position: relative; text-align: center; line-height: 1.1; }
+    .ring-in b { display: block; font-size: 1.65rem; color: var(--navy); }
+    .ring-in span { font-size: .72rem; color: var(--muted); text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }
+    .seg-list { flex: 1 1 240px; min-width: 220px; }
+    .seg-row { display: grid; grid-template-columns: minmax(110px, 150px) 1fr 72px; align-items: center; gap: 10px; padding: 7px 0; font-size: .86rem; border-bottom: 1px dashed var(--border); }
+    .seg-row:last-child { border-bottom: 0; }
+    .seg-row .mini { margin: 0; }
+    .seg-row b { text-align: right; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .mini { height: 8px; background: #E9EEF5; border-radius: 999px; overflow: hidden; margin-top: 5px; width: 100%; }
+    .mini-fill { display: block; height: 100%; width: var(--w, 0%); background: linear-gradient(90deg, var(--navy-3), var(--navy-4)); border-radius: 999px; animation: grow .8s ease-out; }
+    .mini-fill.gold { background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
+    .toc { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 12px; margin-top: 14px; }
+    .toc-card { display: block; text-decoration: none; background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; color: var(--text); transition: transform .15s, box-shadow .15s, border-color .15s; }
+    .toc-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--navy-4); }
+    .toc-num { font-size: .72rem; font-weight: 800; letter-spacing: .06em; color: var(--warn); }
+    .toc-card b { display: block; color: var(--navy); margin: 2px 0 4px; font-size: .95rem; }
+    .toc-card span { font-size: .8rem; color: var(--muted); line-height: 1.45; display: block; }
+    .toc-card.is-action { background: var(--navy); border-color: var(--navy); }
+    .toc-card.is-action .toc-num { color: var(--gold-2); }
+    .toc-card.is-action b { color: #fff; }
+    .toc-card.is-action span { color: rgba(255, 255, 255, .75); }
+    .toc-card.is-action:hover { background: var(--navy-2); }
+
+    /* ---------- Fichas y datos ---------- */
+    .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr)); gap: 12px; margin-top: 16px; }
+    .fact { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .fact b { display: block; font-size: 1.22rem; color: var(--navy); letter-spacing: -.01em; line-height: 1.2; }
+    .fact span { display: block; font-size: .78rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+    .obj-tag { display: inline-block; font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--warn); margin-bottom: 6px; }
+    dl.spec { margin: 12px 0 0; font-size: .88rem; }
+    dl.spec div { display: grid; grid-template-columns: 150px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    dl.spec div:last-child { border-bottom: 0; }
+    dl.spec dt { font-weight: 700; color: var(--navy); }
+    dl.spec dd { margin: 0; color: var(--body); }
+    .gantt-wrap { overflow-x: auto; margin-top: 14px; border: 1px solid var(--border); border-radius: 12px; padding: 14px; background: #fff; }
+    .gantt { font-size: .84rem; min-width: 620px; }
+    .gantt-head, .gantt-row { display: grid; grid-template-columns: minmax(150px, 230px) repeat(6, minmax(62px, 1fr)); gap: 8px 6px; align-items: center; }
+    .gantt-row { border-top: 1px solid var(--border); padding: 7px 0; }
+    .gantt .gh { font-weight: 700; color: var(--muted); font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; text-align: center; }
+    .gantt .gl { font-weight: 600; color: var(--navy); }
+    .gantt .gl small { display: block; font-weight: 500; color: var(--muted); font-size: .76rem; }
+    .gantt .gbar { height: 28px; border-radius: 8px; background: var(--navy-2); position: relative; }
+    .gantt .gbar::after { content: attr(data-label); position: absolute; inset: 0; display: grid; place-items: center; color: #fff; font-size: .72rem; font-weight: 700; }
+    .gantt .gbar.alt { background: var(--navy-4); }
+    .gantt .gbar.last { background: var(--gold); }
+    .gantt .gbar.last::after { color: var(--navy); }
+    .stack { display: flex; height: 16px; border-radius: 8px; overflow: hidden; margin-top: 12px; background: var(--border); }
+    .stack i { display: block; height: 100%; }
+    .legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .8rem; color: var(--body); margin-top: 10px; }
+    .legend-item { display: inline-flex; align-items: center; gap: 7px; }
+    .legend-item i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+    .legend-item i.ref { width: 18px; height: 0; border-top: 2px dashed var(--gold); border-radius: 0; }
+
+    /* ---------- Encuesta (asistente) ---------- */
+    .wizard { max-width: 760px; margin: 0 auto; scroll-margin-top: 72px; }
+    .wiz-nav .hint { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+    .scale-ends { display: flex; justify-content: space-between; font-size: .78rem; color: var(--muted); margin-top: 6px; }
+    .wiz-head { padding: 18px clamp(16px, 3vw, 26px) 0; }
+    .wiz-meta { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: .8rem; color: var(--muted); font-weight: 600; }
+    .wiz-dots { display: flex; gap: 6px; margin: 12px 0 10px; }
+    .dot-step { flex: 1; height: 5px; border-radius: 3px; background: #E6EBF2; }
+    .dot-step.done { background: var(--navy-3); }
+    .dot-step.active { background: var(--gold); }
+    .wiz-body { padding: clamp(16px, 3vw, 26px); }
+    .q-eyebrow { font-size: .72rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--warn); margin-bottom: 6px; }
+    .q-text { font-size: clamp(1.08rem, 2.4vw, 1.3rem); font-weight: 700; color: var(--navy); line-height: 1.35; margin: 0 0 4px; }
+    .q-help { font-size: .86rem; color: var(--muted); margin: 0 0 14px; }
+    .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 10px; }
+    .opts.list { grid-template-columns: 1fr; }
+    .opt { position: relative; }
+    .opt input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+    .opt label {
+      display: flex; align-items: center; gap: 12px; padding: 14px 16px; border: 1.5px solid var(--border-2); border-radius: 12px;
+      cursor: pointer; background: #fff; font-weight: 500; color: var(--text); transition: border-color .15s, background .15s, box-shadow .15s; height: 100%;
+    }
+    .opt label:hover { border-color: var(--navy-4); background: var(--surface-2); }
+    .opt input:checked + label { border-color: var(--gold); background: var(--gold-soft); box-shadow: 0 0 0 3px rgba(217, 164, 59, .22); }
+    .opt input:focus-visible + label { outline: 2px solid var(--navy-4); outline-offset: 2px; }
+    .opt .dot { width: 20px; height: 20px; border-radius: 50%; border: 2px solid var(--border-2); flex: 0 0 auto; display: grid; place-items: center; transition: border-color .15s; }
+    .opt .dot::after { content: ''; width: 10px; height: 10px; border-radius: 50%; background: var(--gold); transform: scale(0); transition: transform .15s; }
+    .opt input:checked + label .dot { border-color: var(--gold); }
+    .opt input:checked + label .dot::after { transform: scale(1); }
+    .opt.multi .dot { border-radius: 6px; }
+    .opt.multi .dot::after { border-radius: 2px; }
+    .field-input, textarea.field-input {
+      width: 100%; padding: 12px 14px; border: 1.5px solid var(--border-2); border-radius: 10px; font: inherit; color: var(--text); background: #fff;
+    }
+    .field-input:focus { outline: none; border-color: var(--navy-4); box-shadow: 0 0 0 3px rgba(42, 100, 153, .18); }
+    .scale { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 8px; }
+    .scale .opt label { justify-content: center; padding: 14px 8px; font-weight: 700; font-size: 1.1rem; }
+    .wiz-nav { display: flex; justify-content: space-between; gap: 10px; margin-top: 22px; padding-top: 16px; border-top: 1px solid var(--border); }
+    .wiz-nav .right { display: flex; gap: 8px; margin-left: auto; }
+    .hint { font-size: .84rem; color: var(--muted); margin-top: 12px; min-height: 1.4em; }
+    .hint.err { color: var(--danger); font-weight: 600; }
+    .review-item { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: center; padding: 12px 0; border-bottom: 1px dashed var(--border); font-size: .92rem; }
+    .review-item:last-child { border-bottom: 0; }
+    .review-item .q { color: var(--muted); font-size: .8rem; }
+    .review-item b { color: var(--navy); }
+    .review-item button { background: none; border: 0; color: var(--navy-4); font-weight: 600; cursor: pointer; font-size: .84rem; padding: 8px 10px; min-height: 36px; border-radius: 6px; }
+    .review-item button:hover { background: var(--surface-2); text-decoration: underline; }
+    .done { text-align: center; padding: clamp(22px, 4vw, 40px) clamp(16px, 3vw, 26px); }
+    .done-icon { width: 76px; height: 76px; border-radius: 50%; background: var(--ok-soft); color: var(--ok); display: grid; place-items: center; margin: 0 auto 16px; }
+    .done-icon svg { width: 38px; height: 38px; }
+    .folio { display: inline-block; margin: 10px auto 0; padding: 6px 14px; background: var(--navy); color: var(--gold-2); border-radius: 8px; font-weight: 700; letter-spacing: .08em; font-size: .9rem; }
+    .done .btns { justify-content: center; }
+
+    /* ---------- Resultados ---------- */
+    .ind-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; margin-top: 12px; }
+    .ind-card { background: #fff; border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; }
+    .ind-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .72rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .ind-code { color: var(--warn); }
+    .ind-ref { color: var(--muted); font-weight: 600; text-transform: none; letter-spacing: 0; }
+    .ind-value { font-size: 2rem; font-weight: 800; color: var(--navy); letter-spacing: -.03em; line-height: 1.1; margin-top: 4px; }
+    .ind-value span { font-size: 1.1rem; color: var(--muted); font-weight: 600; }
+    .ind-sub { font-size: .78rem; color: var(--muted); }
+    .ind-label { font-size: .88rem; font-weight: 600; color: var(--text); margin: 6px 0 10px; flex: 1; }
+    .ind-bars { display: grid; gap: 5px; }
+    .ind-bar { display: grid; grid-template-columns: 62px 1fr 54px; align-items: center; gap: 8px; font-size: .74rem; color: var(--muted); }
+    .ind-bar .mini { margin: 0; }
+    .ind-bar b { text-align: right; color: var(--navy); font-variant-numeric: tabular-nums; }
+    .chart-wrap { overflow-x: auto; margin-top: 6px; }
+    .chart { display: block; width: 100%; min-width: 640px; height: auto; }
+    .q-card .bar-row { display: grid; grid-template-columns: minmax(120px, 230px) 1fr 86px; grid-template-areas: "label track val"; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--border); }
+    .q-card .bar-row:last-of-type { border-bottom: 0; }
+    .bar-label { grid-area: label; font-size: .9rem; color: var(--text); }
+    .bar-track { grid-area: track; height: 12px; background: #E9EEF5; border-radius: 999px; overflow: hidden; }
+    .bar-fill { display: block; height: 100%; width: var(--w, 0%); background: linear-gradient(90deg, var(--navy-2), var(--navy-4)); border-radius: 999px; animation: grow .9s ease-out; }
+    .bar-fill.is-top { background: linear-gradient(90deg, var(--gold), var(--gold-2)); }
+    .bar-val { grid-area: val; text-align: right; font-variant-numeric: tabular-nums; color: var(--navy); font-weight: 700; font-size: .9rem; white-space: nowrap; }
+    .bar-val small { color: var(--muted); font-weight: 500; margin-left: 4px; font-size: .78rem; }
+    @keyframes grow { from { width: 0; } }
+    .q-head { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+    .q-idx { flex: 0 0 auto; width: 32px; height: 32px; border-radius: 9px; background: var(--navy); color: var(--gold-2); font-weight: 800; font-size: .8rem; display: grid; place-items: center; }
+    .q-head .card-title { margin-bottom: 2px; }
+    .q-head .q-text { font-size: .92rem; font-weight: 500; color: var(--muted); margin: 0; }
+    .pill { margin-left: auto; flex: 0 0 auto; font-size: .74rem; font-weight: 700; background: var(--surface-2); border: 1px solid var(--border); color: var(--muted); border-radius: 999px; padding: 3px 10px; white-space: nowrap; }
+    .interpret p { font-size: .95rem; }
+    .interpret p b { color: var(--navy); }
+    dl.stat-dl { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 10px; }
+    dl.stat-dl div { background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; }
+    dl.stat-dl dt { font-size: .72rem; text-transform: uppercase; letter-spacing: .07em; color: var(--muted); font-weight: 700; }
+    dl.stat-dl dd { margin: 2px 0 0; font-size: 1.05rem; font-weight: 800; color: var(--navy); }
+    .empty { text-align: center; padding: clamp(26px, 5vw, 48px) clamp(16px, 3vw, 26px); }
+    .empty-icon { width: 72px; height: 72px; border-radius: 50%; background: var(--gold-soft); color: var(--warn); display: grid; place-items: center; margin: 0 auto 14px; }
+    .empty-icon svg { width: 34px; height: 34px; }
+    .empty h3 { font-size: 1.15rem; margin-bottom: 6px; }
+    .empty p { max-width: 520px; margin: 0 auto; color: var(--muted); }
+    .empty .btns { justify-content: center; }
+    details.panel summary { cursor: pointer; font-weight: 700; color: var(--navy); font-size: .98rem; list-style: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 0; margin: -10px 0; min-height: 40px; }
+    details.panel summary::-webkit-details-marker { display: none; }
+    details.panel summary::after { content: '▾'; color: var(--muted); transition: transform .2s; }
+    details.panel[open] summary::after { transform: rotate(180deg); }
+    details.panel .panel-body { margin-top: 14px; }
+    .data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 18px; }
+    .data-grid h4 { font-size: .95rem; margin-bottom: 6px; }
+    .data-grid p { font-size: .85rem; color: var(--muted); }
+    .inline-fields { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .inline-fields input { flex: 1 1 240px; }
+    .status-line { display: flex; align-items: center; gap: 8px; font-size: .84rem; color: var(--muted); margin: 6px 0; }
+    .status-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--border-2); display: inline-block; flex: 0 0 auto; }
+    .status-dot.ok { background: var(--ok); }
+    .status-dot.warn { background: var(--warn); }
+    .status-dot.err { background: var(--danger); }
+    .status-dot.sync { background: var(--info); box-shadow: 0 0 0 4px rgba(29, 111, 184, .18); }
+    textarea.field-input { min-height: 140px; resize: vertical; line-height: 1.55; }
+    .answers-list { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+    .answers-list span { background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: .86rem; }
+
+    /* ---------- Modales y avisos ---------- */
+    .modal { position: fixed; inset: 0; background: rgba(11, 34, 57, .55); display: none; place-items: center; z-index: 100; padding: 16px; }
+    .modal.open { display: grid; }
+    .modal-box { background: #fff; border-radius: 16px; max-width: 460px; width: 100%; padding: 24px; box-shadow: var(--shadow-lg); animation: fadeUp .2s ease; }
+    .modal-box h3 { font-size: 1.1rem; margin-bottom: 8px; }
+    .modal-box .btns { justify-content: flex-end; }
+    .toast { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(16px); opacity: 0; transition: opacity .25s, transform .25s; background: var(--navy); color: #fff; padding: 12px 18px; border-radius: 12px; box-shadow: var(--shadow-lg); z-index: 110; font-size: .9rem; pointer-events: none; max-width: calc(100vw - 32px); text-align: center; }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .toast.err { background: var(--danger); }
+    .toast.ok { background: var(--ok); }
+    .banner { width: 100%; border: 0; text-align: left; background: var(--danger-soft); color: var(--danger); padding: 10px 16px; font: inherit; font-size: .86rem; font-weight: 600; display: none; }
+    .banner.show { display: block; }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 640px) {
+      body { font-size: 15px; }
+      .header-inner { flex-direction: column; align-items: stretch; }
+      .meta-card { width: 100%; }
+      .meta-card strong { flex-basis: 96px; }
+      .page-head { align-items: flex-start; }
+      .q-card .bar-row { grid-template-columns: 1fr 86px; grid-template-areas: "label val" "track track"; row-gap: 6px; }
+      .ind-grid { grid-template-columns: 1fr 1fr; }
+      .ind-value { font-size: 1.6rem; }
+      .scale { grid-auto-flow: row; }
+      .wiz-nav { flex-direction: column-reverse; }
+      .wiz-nav .right { width: 100%; }
+      .wiz-nav .btn { flex: 1; }
+      dl.spec div { grid-template-columns: 120px 1fr; }
+      .status-flex { justify-content: center; }
+    }
+    @media (max-width: 420px) {
+      .ind-grid { grid-template-columns: 1fr; }
+      .kpi-strip { grid-template-columns: 1fr 1fr; }
+      .tab { padding: 13px 11px 11px; font-size: .8rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ---------- Impresión ---------- */
+    @media print {
+      @page { margin: 16mm; }
+      body { background: #fff; font-size: 12px; color: #000; }
+      .tabs-bar, .page-actions, .no-print, .header-actions, .toast, .modal, .banner { display: none !important; }
+      .app-header { border-bottom-width: 3px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .tab-panel { display: none !important; padding: 0; }
+      .tab-panel.active { display: block !important; animation: none; }
+      .card { box-shadow: none; break-inside: avoid; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .bar-fill, .mini-fill { animation: none !important; }
+      .tbl th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+      .toc-card:hover { transform: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <!-- Sprite de iconos (SVG en línea, sin dependencias externas) -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+    <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.5a5 5 0 0 1 5.5 5.5"/></symbol>
+    <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6l-5.5 9.5A1 1 0 0 0 5.4 20h13.2a1 1 0 0 0 .9-1.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4a3 3 0 0 1 6 0M9 11h6M9 15h4"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7 10l5 5 5-5M4 20h16"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V5M7 10l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.5-4.5L4 8M4 4v4h4M4 13a8 8 0 0 0 14.5 4.5L20 16M20 20v-4h-4"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a1 1 0 0 1 1-1h10"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.5"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="M4 13l2-8h12l2 8v6H4z"/><path d="M4 13h5l1 2h4l1-2h5"/></symbol>
+    <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></symbol>
+  </svg>
+
+  <button class="banner" id="storage-banner" type="button" aria-live="polite"></button>
+
+  <!-- ===================== CABECERA ===================== -->
+  <header class="app-header">
+    <div class="wrap header-inner">
+      <div class="brand">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 64 64"><rect x="6" y="6" width="52" height="52" rx="12" fill="#0B2239"/><circle cx="32" cy="32" r="16" fill="none" stroke="#D9A43B" stroke-width="7"/><path d="M32 24c3.2 4.3 5 6.6 5 9.6a5 5 0 0 1-10 0c0-3 1.8-5.3 5-9.6z" fill="#2A6499"/></svg>
+        </div>
+        <div>
+          <h1>OROMEX</h1>
+          <div class="tagline">Cisternas prefabricadas en concreto reforzado</div>
+        </div>
+      </div>
+      <div class="meta-card">
+        <div><strong>Proyecto</strong><span>Investigación de Mercados y Escalamiento</span></div>
+        <div><strong>Institución</strong><span>Instituto Universitario en Formación Integral (UFI)</span></div>
+        <div><strong>Licenciatura</strong><span>Negocios Internacionales | Grupo 401 (4° Cuatrimestre)</span></div>
+        <div><strong>Autor</strong><span>Brayan Jesús Oropeza Acuña</span></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================== PESTAÑAS ===================== -->
+  <nav class="tabs-bar" aria-label="Secciones del proyecto">
+    <div class="wrap">
+      <div class="tabs" role="tablist" id="tabs">
+        <button class="tab active" role="tab" id="tab-inicio" aria-controls="inicio" aria-selected="true" data-tab="inicio"><svg class="i"><use href="#i-home"/></svg>Inicio</button>
+        <button class="tab" role="tab" id="tab-planteamiento" aria-controls="planteamiento" aria-selected="false" data-tab="planteamiento" tabindex="-1"><span class="num">01</span>Planteamiento</button>
+        <button class="tab" role="tab" id="tab-objetivos" aria-controls="objetivos" aria-selected="false" data-tab="objetivos" tabindex="-1"><span class="num">02</span>Objetivos</button>
+        <button class="tab" role="tab" id="tab-segmentos" aria-controls="segmentos" aria-selected="false" data-tab="segmentos" tabindex="-1"><span class="num">03</span>Segmentos</button>
+        <button class="tab" role="tab" id="tab-metodologia" aria-controls="metodologia" aria-selected="false" data-tab="metodologia" tabindex="-1"><span class="num">04</span>Metodología</button>
+        <button class="tab" role="tab" id="tab-encuesta" aria-controls="encuesta" aria-selected="false" data-tab="encuesta" tabindex="-1"><span class="num">05</span>Encuesta</button>
+        <button class="tab" role="tab" id="tab-resultados" aria-controls="resultados" aria-selected="false" data-tab="resultados" tabindex="-1"><svg class="i"><use href="#i-chart"/></svg>Resultados <span class="badge zero" id="tab-badge" title="Respuestas registradas">0</span></button>
+        <button class="tab" role="tab" id="tab-cronograma" aria-controls="cronograma" aria-selected="false" data-tab="cronograma" tabindex="-1"><span class="num">06</span>Cronograma</button>
+        <button class="tab" role="tab" id="tab-etica" aria-controls="etica" aria-selected="false" data-tab="etica" tabindex="-1"><span class="num">07</span>Ética y presupuesto</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ===================== INICIO ===================== -->
+    <section class="tab-panel active" id="inicio" role="tabpanel" aria-labelledby="tab-inicio">
+      <div class="wrap">
+        <div class="hero">
+          <div class="eyebrow">Protocolo de investigación · Negocios Internacionales 401 · UFI</div>
+          <h2>Investigación de Mercados y Escalamiento 2027</h2>
+          <p class="lead">Estudio mixto para sostener el crecimiento de OROMEX de 60 a 90 cisternas anuales: percepción de valor, elasticidad al precio y aceptación financiera en el mercado residencial (B2C), y viabilidad de alianzas con desarrolladoras (B2B).</p>
+          <div class="chips">
+            <span class="chip"><svg class="i"><use href="#i-users"/></svg>Muestra objetivo: 80 encuestas</span>
+            <span class="chip"><svg class="i"><use href="#i-pin"/></svg>4 fraccionamientos · radio de 5 km</span>
+            <span class="chip"><svg class="i"><use href="#i-clock"/></svg>3 semanas de campo B2C · 4 semanas B2B</span>
+            <span class="chip"><svg class="i"><use href="#i-flask"/></svg>Metodología mixta (cuantitativa + cualitativa)</span>
+          </div>
+        </div>
+
+        <div class="kpi-strip">
+          <div class="kpi-card"><span class="kpi-number">+400%</span><span class="kpi-label">Crecimiento anual (12 a 60 unidades)</span></div>
+          <div class="kpi-card"><span class="kpi-number">5 días</span><span class="kpi-label">Instalación llave en mano</span></div>
+          <div class="kpi-card"><span class="kpi-number">4,800 L</span><span class="kpi-label">Medida exacta (2.20 × 2.20 × 1.40 m)</span></div>
+          <div class="kpi-card"><span class="kpi-number">+50%</span><span class="kpi-label">Meta sostenible 2027 (90 unidades)</span></div>
+        </div>
+
+        <div class="grid-2">
+          <article class="card card-pad accent-gold">
+            <div class="page-head" style="margin-bottom:14px">
+              <h3 class="card-title" style="margin:0">Estado del levantamiento</h3>
+              <span class="status-line" id="status-mode"></span>
+            </div>
+            <div class="status-flex">
+              <div class="ring" id="status-ring" style="--p:0%"><div class="ring-in"><b id="status-count">0</b><span id="status-target">de 80</span></div></div>
+              <div class="seg-list" id="status-segs"></div>
+            </div>
+            <p class="note" id="status-note">Aún no se ha registrado ninguna encuesta.</p>
+            <div class="btns">
+              <button class="btn btn-gold" type="button" data-goto="encuesta"><svg class="i"><use href="#i-clipboard"/></svg>Aplicar encuesta</button>
+              <button class="btn btn-ghost" type="button" data-goto="resultados"><svg class="i"><use href="#i-chart"/></svg>Ver resultados</button>
+              <button class="btn btn-ghost" type="button" data-action="share"><svg class="i"><use href="#i-share"/></svg>Compartir encuesta</button>
+            </div>
+          </article>
+
+          <article class="card card-pad">
+            <h3 class="card-title">Resumen del proyecto</h3>
+            <p>OROMEX fabrica e instala integralmente cisternas prefabricadas de concreto reforzado de 4,800 a 5,000 litros para viviendas de fraccionamientos. En un año pasó de 12 a 60 instalaciones anuales gracias a la entrega en 5 días hábiles, el paquete llave en mano y la garantía estructural de 5 años.</p>
+            <p>Para crecer de forma ordenada hacia la meta de 90 unidades en 2027, la investigación aborda dos ejes: optimizar la conversión comercial en Facebook (esquema de 3 meses sin intereses y ajuste tarifario a $63,000 MXN) y evaluar alianzas B2B con desarrolladoras a precio por volumen ($55,000 MXN).</p>
+            <dl class="spec">
+              <div><dt>Objetivo 2027</dt><dd>90 cisternas instaladas (+50% frente a 60 en 2026)</dd></div>
+              <div><dt>Eje 1 · B2C</dt><dd>Percepción de valor, sensibilidad al precio y aceptación del financiamiento</dd></div>
+              <div><dt>Eje 2 · B2B</dt><dd>Requerimientos operativos de constructoras y propuesta por volumen</dd></div>
+            </dl>
+          </article>
+        </div>
+
+        <h3 class="sub-title">Contenido del protocolo</h3>
+        <div class="toc">
+          <a class="toc-card is-action" href="#encuesta"><span class="toc-num">EN VIVO</span><b>Cuestionario en línea</b><span>Aplica la encuesta B2C desde cualquier dispositivo; cada respuesta se tabula al instante.</span></a>
+          <a class="toc-card is-action" href="#resultados"><span class="toc-num">EN VIVO</span><b>Interpretación estadística</b><span>Indicadores, gráficas y cruces por fraccionamiento, calculados en tiempo real.</span></a>
+          <a class="toc-card" href="#planteamiento"><span class="toc-num">01</span><b>Planteamiento del problema</b><span>Antecedentes, crecimiento y ejes estratégicos.</span></a>
+          <a class="toc-card" href="#objetivos"><span class="toc-num">02</span><b>Objetivos SMART</b><span>Objetivo general y metas por segmento.</span></a>
+          <a class="toc-card" href="#segmentos"><span class="toc-num">03</span><b>Perfiles y alcance</b><span>Segmentos B2C y B2B, zona de estudio.</span></a>
+          <a class="toc-card" href="#metodologia"><span class="toc-num">04</span><b>Metodología</b><span>Diseño mixto, simulación de referencia y proyección 2027.</span></a>
+          <a class="toc-card" href="#cronograma"><span class="toc-num">06</span><b>Cronograma</b><span>Cinco fases en seis semanas y sus entregables.</span></a>
+          <a class="toc-card" href="#etica"><span class="toc-num">07</span><b>Ética y presupuesto</b><span>Candados éticos, protección de datos e inversión del estudio.</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 01 PLANTEAMIENTO ===================== -->
+    <section class="tab-panel" id="planteamiento" role="tabpanel" aria-labelledby="tab-planteamiento">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">01</span><h3>Planteamiento del Problema y Antecedentes</h3></div>
+        <article class="card card-pad">
+          <p><strong>OROMEX</strong> es una empresa especializada en la fabricación e instalación integral de cisternas prefabricadas de concreto reforzado con capacidad de 4,800 a 5,000 litros (dimensiones de <strong>2.20 × 2.20 × 1.40 m</strong>), diseñadas bajo especificaciones técnicas que permiten su instalación en viviendas de fraccionamientos habitacionales (como los prototipos de constructora Krea) sin comprometer la cimentación ni la estructura del inmueble.</p>
+          <p>Durante el último ejercicio anual, la empresa registró una expansión acelerada del <strong>400%</strong>, pasando de 12 instalaciones anuales a aproximadamente <strong>60 cisternas instaladas al año</strong> (5 unidades mensuales) en zonas como Cuautitlán (Galaxia Cuautitlán, Bosques, La Floresta, Villas Xaltipa) y Toluca. Este desempeño se sustenta en una entrega total en <strong>5 días hábiles</strong> (frente a los 45 días de la obra tradicional), paquete llave en mano con equipo Truper, rehabilitación de jardinería, <strong>5 años de garantía estructural</strong> y financiamiento a <strong>3 meses sin intereses</strong>.</p>
+          <p>Para consolidar un crecimiento ordenado y sostenible hacia 2027 (meta de <strong>90 unidades anuales</strong>), la presente investigación aborda dos ejes estratégicos: (1) optimizar la conversión comercial en redes sociales (Facebook) reduciendo la fricción ante el anticipo del 65% y validando el ajuste tarifario de $60,000 a $63,000 MXN para enero de 2027, y (2) evaluar la viabilidad de alianzas B2B con desarrolladoras inmobiliarias para integrar cisternas en serie dentro del crédito hipotecario a un precio preferencial por volumen ($55,000 MXN).</p>
+        </article>
+
+        <h4 class="sub-title">Cifras clave del planteamiento</h4>
+        <div class="facts">
+          <div class="fact"><b>12 → 60</b><span>Instalaciones anuales (crecimiento de 400%)</span></div>
+          <div class="fact"><b>5 días</b><span>Entrega llave en mano frente a 45 días de obra tradicional</span></div>
+          <div class="fact"><b>4,800–5,000 L</b><span>Capacidad · medidas de 2.20 × 2.20 × 1.40 m</span></div>
+          <div class="fact"><b>65% / 35%</b><span>Anticipo al contratar y saldo al cierre</span></div>
+          <div class="fact"><b>3 MSI</b><span>Meses sin intereses con tarjeta</span></div>
+          <div class="fact"><b>5 años</b><span>Garantía estructural por escrito</span></div>
+          <div class="fact"><b>$63,000</b><span>Ajuste tarifario propuesto para enero de 2027 (antes $60,000 MXN)</span></div>
+          <div class="fact"><b>$55,000</b><span>Precio preferencial por volumen para alianzas B2B (MXN)</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 02 OBJETIVOS ===================== -->
+    <section class="tab-panel" id="objetivos" role="tabpanel" aria-labelledby="tab-objetivos">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">02</span><h3>Objetivo General y Objetivos SMART</h3></div>
+        <article class="card card-pad accent-gold">
+          <span class="obj-tag">Objetivo general de la investigación</span>
+          <p>Determinar los factores de percepción de valor, elasticidad al precio y aceptación financiera en propietarios de viviendas habitadas alrededor de Villas Xaltipa IIB, así como los requerimientos operativos de empresas constructoras, para sostener un crecimiento anual del <strong>50% (de 60 a 90 cisternas instaladas)</strong> durante 2027.</p>
+        </article>
+        <div class="grid-2">
+          <article class="card card-pad accent-top">
+            <span class="obj-tag">Objetivo SMART 1 · Mercado residencial (B2C)</span>
+            <p>Cuantificar la aceptación del esquema de <strong>3 Meses Sin Intereses</strong> y la sensibilidad al ajuste tarifario 2027 ($63,000 MXN) mediante una muestra de <strong>80 encuestas</strong> distribuidas en 4 fraccionamientos cercanos a Villas Xaltipa IIB durante <strong>3 semanas</strong>, con el fin de elevar la tasa de cierre en Facebook y sostener un promedio de <strong>6 instalaciones mensuales</strong> (72 anuales entre zona local y Toluca).</p>
+            <dl class="spec">
+              <div><dt>Qué se mide (S)</dt><dd>Aceptación del esquema 3 MSI y sensibilidad al ajuste tarifario 2027 ($63,000 MXN).</dd></div>
+              <div><dt>Meta numérica (M)</dt><dd>80 encuestas · 6 instalaciones mensuales (72 anuales entre zona local y Toluca).</dd></div>
+              <div><dt>Vínculo (R)</dt><dd>Sostener el crecimiento anual del 50% (de 60 a 90 cisternas) marcado en el objetivo general.</dd></div>
+              <div><dt>Plazo (T)</dt><dd>3 semanas de campo en 4 fraccionamientos cercanos a Villas Xaltipa IIB.</dd></div>
+            </dl>
+          </article>
+          <article class="card card-pad accent-gold">
+            <span class="obj-tag">Objetivo SMART 2 · Alianza constructoras (B2B)</span>
+            <p>Evaluar los criterios técnicos, tiempos de obra y condiciones de compra de <strong>5 desarrolladoras inmobiliarias o gerentes de obra</strong> (referencia modelos Krea) en un plazo de <strong>4 semanas</strong>, para estructurar una propuesta comercial por volumen ($55,000 MXN/unidad) que permita asegurar contratos piloto por <strong>18 unidades adicionales</strong> en el año.</p>
+            <dl class="spec">
+              <div><dt>Qué se mide (S)</dt><dd>Criterios técnicos, tiempos de obra y condiciones de compra de desarrolladoras (referencia Krea).</dd></div>
+              <div><dt>Meta numérica (M)</dt><dd>5 desarrolladoras o gerentes de obra · contratos piloto por 18 unidades.</dd></div>
+              <div><dt>Vínculo (R)</dt><dd>Aporta los requerimientos operativos de constructoras que señala el objetivo general.</dd></div>
+              <div><dt>Plazo (T)</dt><dd>4 semanas.</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== 03 SEGMENTOS ===================== -->
+    <section class="tab-panel" id="segmentos" role="tabpanel" aria-labelledby="tab-segmentos">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">03</span><h3>Perfil del Consumidor, Compromiso y Alcance Geográfico</h3></div>
+        <div class="grid-2">
+          <article class="card card-pad accent-top">
+            <h4 class="card-title">Segmento A · Consumidor residencial (B2C)</h4>
+            <ul class="clean-list">
+              <li><strong>Ubicación:</strong> Radio de 5 km alrededor de Villas Xaltipa IIB (Galaxia Cuautitlán, Bosques, La Floresta y Villas Xaltipa) + ruta foránea Toluca.</li>
+              <li><strong>Demografía:</strong> Jefes de familia de 28 a 55 años, propietarios de casas habitadas tipo Krea.</li>
+              <li><strong>Poder Adquisitivo:</strong> Nivel medio y medio-alto (NSE C y C+), con acceso a tarjetas de crédito bancarias (3 MSI) y capacidad de inversión patrimonial.</li>
+              <li><strong>Motivador:</strong> Erradicar el desabasto de agua sin someter su hogar a 6 semanas de albañilería ni dañar cimientos.</li>
+            </ul>
+          </article>
+          <article class="card card-pad accent-gold">
+            <h4 class="card-title">Segmento B · Sector constructor (B2B)</h4>
+            <ul class="clean-list">
+              <li><strong>Perfil:</strong> Directores de obra, residentes y gerentes de compras de desarrolladoras en Edomex y Toluca.</li>
+              <li><strong>Propuesta de Valor:</strong> Entrega de vivienda nueva con cisterna de 4,800 L financiada dentro de la hipoteca del cliente final, incrementando plusvalía y velocidad de escrituración.</li>
+              <li><strong>Compromiso y Calidad OROMEX:</strong> Instalación limpia en 5 días, cero afectación estructural, equipamiento completo Truper (bomba 1/2 HP, paro automático, filtro de sedimentos), nicho, pasto y <strong>5 años de garantía por escrito</strong>.</li>
+            </ul>
+          </article>
+        </div>
+        <article class="card card-pad" style="margin-top:16px">
+          <h4 class="card-title">Ficha de alcance del levantamiento B2C</h4>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead><tr><th>Fraccionamiento</th><th>Zona</th><th class="c">Meta de encuestas</th></tr></thead>
+              <tbody>
+                <tr><td>Galaxia Cuautitlán</td><td>Radio de 5 km alrededor de Villas Xaltipa IIB</td><td class="c">20</td></tr>
+                <tr><td>Bosques</td><td>Radio de 5 km alrededor de Villas Xaltipa IIB</td><td class="c">20</td></tr>
+                <tr><td>La Floresta</td><td>Radio de 5 km alrededor de Villas Xaltipa IIB</td><td class="c">20</td></tr>
+                <tr><td>Villas Xaltipa</td><td>Radio de 5 km alrededor de Villas Xaltipa IIB</td><td class="c">20</td></tr>
+                <tr class="highlight-row"><td>TOTAL MUESTRA B2C</td><td>4 fraccionamientos</td><td class="c">80</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note">Ruta foránea Toluca: se atiende con cargo de arrastre y un precio unitario proyectado de $73,000 MXN (ver proyección en la pestaña 04). El avance real por fraccionamiento se muestra en la pestaña Resultados.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 04 METODOLOGÍA ===================== -->
+    <section class="tab-panel" id="metodologia" role="tabpanel" aria-labelledby="tab-metodologia">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">04</span><h3>Metodología y Simulación Cuantitativa (Muestra n = 80)</h3></div>
+        <article class="card card-pad">
+          <p>Se empleó una metodología <strong>mixta (cuantitativa y cualitativa)</strong>. En el componente cuantitativo se simuló el levantamiento de <strong>80 encuestas estructuradas</strong> (20 por fraccionamiento) en los 4 desarrollos aledaños a Villas Xaltipa IIB, con un nivel de confianza del 95% y margen de error de ±5%.</p>
+        </article>
+        <div class="callout info">
+          <p><strong>Simulación de referencia.</strong> Las cifras de esta pestaña corresponden al escenario simulado del protocolo. Los datos reales que se capten con el cuestionario en línea se tabulan automáticamente en la pestaña <a href="#resultados">Resultados</a>, donde cada indicador muestra su referencia simulada para comparar.</p>
+        </div>
+        <article class="card card-pad">
+          <h4 class="card-title">Indicadores evaluados en campo (simulación, n = 80)</h4>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Indicador evaluado en campo</th>
+                  <th class="c">Galaxia Cuautitlán<br><small>(n = 20)</small></th>
+                  <th class="c">Bosques<br><small>(n = 20)</small></th>
+                  <th class="c">La Floresta<br><small>(n = 20)</small></th>
+                  <th class="c">Villas Xaltipa<br><small>(n = 20)</small></th>
+                  <th class="c">Promedio total<br><small>(n = 80)</small></th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><strong>1. Presenta escasez o baja presión de agua</strong></td><td class="c">90% (18)</td><td class="c">85% (17)</td><td class="c">80% (16)</td><td class="c">85% (17)</td><td class="c"><strong>85.0%</strong><div class="mini"><span class="mini-fill gold" style="--w:85%"></span></div></td></tr>
+                <tr><td><strong>2. Valora la entrega en 5 días como factor #1</strong></td><td class="c">85% (17)</td><td class="c">80% (16)</td><td class="c">75% (15)</td><td class="c">90% (18)</td><td class="c"><strong>82.5%</strong><div class="mini"><span class="mini-fill gold" style="--w:82.5%"></span></div></td></tr>
+                <tr><td><strong>3. Acepta ajuste tarifario 2027 ($63,000 MXN)</strong></td><td class="c">75% (15)</td><td class="c">70% (14)</td><td class="c">65% (13)</td><td class="c">80% (16)</td><td class="c"><strong>72.5%</strong><div class="mini"><span class="mini-fill gold" style="--w:72.5%"></span></div></td></tr>
+                <tr><td><strong>4. Interés alto en cisterna concreto 4,800 L</strong></td><td class="c">70% (14)</td><td class="c">65% (13)</td><td class="c">60% (12)</td><td class="c">75% (15)</td><td class="c"><strong>67.5%</strong><div class="mini"><span class="mini-fill gold" style="--w:67.5%"></span></div></td></tr>
+                <tr><td><strong>5. Freno actual: desembolso del 65% de contado</strong></td><td class="c">65% (13)</td><td class="c">60% (12)</td><td class="c">55% (11)</td><td class="c">70% (14)</td><td class="c"><strong>62.5%</strong><div class="mini"><span class="mini-fill gold" style="--w:62.5%"></span></div></td></tr>
+                <tr><td><strong>6. Contrataría usando 3 MSI con tarjeta</strong></td><td class="c">60% (12)</td><td class="c">55% (11)</td><td class="c">50% (10)</td><td class="c">65% (13)</td><td class="c"><strong>57.5%</strong><div class="mini"><span class="mini-fill gold" style="--w:57.5%"></span></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+        <article class="card card-pad">
+          <h4 class="card-title">Proyección cuantitativa de crecimiento sostenible (2026 vs. 2027)</h4>
+          <div class="table-wrap">
+            <table class="tbl">
+              <thead>
+                <tr>
+                  <th>Canal comercial</th>
+                  <th class="c">Cierre 2026</th>
+                  <th class="c">Meta 2027 (+50%)</th>
+                  <th class="c">Precio unitario</th>
+                  <th class="c">Ingreso anual proyectado</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Residencial directo local (Cuautitlán y zona)</td><td class="c">48 uds (4/mes)</td><td class="c">60 uds (5/mes)</td><td class="c">$63,000 MXN</td><td class="c">$3,780,000 MXN</td></tr>
+                <tr><td>Residencial foráneo (Toluca y rutas especiales)</td><td class="c">12 uds (1/mes)</td><td class="c">12 uds (1/mes)</td><td class="c">$73,000 MXN</td><td class="c">$876,000 MXN</td></tr>
+                <tr><td>Alianza constructoras B2B (lotes piloto Krea/similares)</td><td class="c">0 uds</td><td class="c">18 uds (1.5/mes prom.)</td><td class="c">$55,000 MXN</td><td class="c">$990,000 MXN</td></tr>
+                <tr class="highlight-row"><td>TOTAL OPERACIÓN OROMEX</td><td class="c">60 cisternas</td><td class="c">90 cisternas</td><td class="c">—</td><td class="c">$5,646,000 MXN</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="facts">
+            <div class="fact"><b>60 → 90</b><span>Cisternas por año (+50%)</span></div>
+            <div class="fact"><b>$5,646,000</b><span>Ingreso anual proyectado 2027 (MXN)</span></div>
+            <div class="fact"><b>18</b><span>Unidades piloto vía alianzas B2B</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== 05 ENCUESTA ===================== -->
+    <section class="tab-panel" id="encuesta" role="tabpanel" aria-labelledby="tab-encuesta">
+      <div class="wrap">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Instrumento de recolección · Sección 05</div>
+            <h2>Cuestionario en línea (B2C)</h2>
+            <p class="lead">Cuestionario estructurado para propietarios de vivienda. Cada envío se registra al instante y se refleja en la pestaña Resultados. Las respuestas son anónimas: no se solicita nombre, teléfono ni domicilio.</p>
+          </div>
+          <div class="page-actions no-print">
+            <button class="btn btn-ghost" type="button" data-action="share"><svg class="i"><use href="#i-share"/></svg>Compartir enlace</button>
+            <button class="btn btn-primary" type="button" data-goto="resultados"><svg class="i"><use href="#i-chart"/></svg>Ver resultados</button>
+          </div>
+        </div>
+        <div class="card wizard" id="survey-root"></div>
+        <details class="card card-pad panel" style="margin-top:16px" id="survey-reading-details">
+          <summary>Cuestionario completo (versión de lectura e impresión)</summary>
+          <div class="panel-body" id="survey-reading"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== RESULTADOS ===================== -->
+    <section class="tab-panel" id="resultados" role="tabpanel" aria-labelledby="tab-resultados">
+      <div class="wrap">
+        <div class="page-head">
+          <div>
+            <div class="eyebrow">Tabulación en vivo</div>
+            <h2>Interpretación estadística</h2>
+            <p class="lead">Indicadores, distribuciones y cruces por fraccionamiento calculados en el momento sobre las encuestas enviadas. Los valores se recalculan con cada respuesta nueva.</p>
+            <span class="status-line" id="results-status"></span>
+          </div>
+          <div class="page-actions no-print">
+            <button class="btn btn-ghost" type="button" data-action="refresh"><svg class="i"><use href="#i-refresh"/></svg>Actualizar</button>
+            <button class="btn btn-ghost" type="button" data-action="export-csv"><svg class="i"><use href="#i-download"/></svg>CSV</button>
+            <button class="btn btn-ghost" type="button" data-action="export-json"><svg class="i"><use href="#i-download"/></svg>JSON</button>
+            <button class="btn btn-ghost" type="button" data-action="print"><svg class="i"><use href="#i-printer"/></svg>Imprimir</button>
+          </div>
+        </div>
+        <div id="results-root"></div>
+      </div>
+    </section>
+
+    <!-- ===================== 06 CRONOGRAMA ===================== -->
+    <section class="tab-panel" id="cronograma" role="tabpanel" aria-labelledby="tab-cronograma">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">06</span><h3>Cronograma de Ejecución y Entregables</h3></div>
+        <div class="gantt-wrap">
+          <div class="gantt">
+            <div class="gantt-head"><span></span><span class="gh">Semana 1</span><span class="gh">Semana 2</span><span class="gh">Semana 3</span><span class="gh">Semana 4</span><span class="gh">Semana 5</span><span class="gh">Semana 6</span></div>
+            <div class="gantt-row"><span class="gl">Fase 1 · Diseño</span><div class="gbar" style="grid-column:2 / span 1" data-label="S1"></div></div>
+            <div class="gantt-row"><span class="gl">Fase 2 · Campo B2C</span><div class="gbar alt" style="grid-column:2 / span 2" data-label="Semanas 2–3"></div></div>
+            <div class="gantt-row"><span class="gl">Fase 3 · Campo B2B</span><div class="gbar alt" style="grid-column:4 / span 2" data-label="Semanas 3–4"></div></div>
+            <div class="gantt-row"><span class="gl">Fase 4 · Análisis</span><div class="gbar" style="grid-column:6 / span 1" data-label="S5"></div></div>
+            <div class="gantt-row"><span class="gl">Fase 5 · Implementación</span><div class="gbar last" style="grid-column:7 / span 1" data-label="S6"></div></div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>Fase</th><th>Actividades clave</th><th class="c">Duración</th><th>Entregable asociado</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Fase 1: Diseño</strong></td><td>Definición de objetivos SMART, diseño de cuestionario B2C y guía B2B.</td><td class="c nobrk">Semana 1</td><td>Protocolo de Investigación e Instrumentos</td></tr>
+              <tr><td><strong>Fase 2: Campo B2C</strong></td><td>Aplicación de 80 encuestas en los 4 fraccionamientos y auditoría de leads en Facebook.</td><td class="c nobrk">Semanas 2 – 3</td><td>Base de Datos de Propietarios (n = 80)</td></tr>
+              <tr><td><strong>Fase 3: Campo B2B</strong></td><td>Entrevistas con residentes de obra y compras de desarrolladoras (Cuautitlán/Toluca).</td><td class="c nobrk">Semanas 3 – 4</td><td>Matriz de Requisitos para Constructoras</td></tr>
+              <tr><td><strong>Fase 4: Análisis</strong></td><td>Tabulación estadística, cruce de variables y proyección financiera 2027.</td><td class="c nobrk">Semana 5</td><td>Informe Estadístico y Gráficas de Demanda</td></tr>
+              <tr><td><strong>Fase 5: Implementación</strong></td><td>Entrega académica y despliegue de nueva campaña publicitaria y dossier B2B.</td><td class="c nobrk">Semana 6</td><td>Plan Comercial y Piezas Publicitarias OROMEX</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info"><p><strong>Tabulación automática:</strong> las fases 2 y 4 se apoyan en el cuestionario en línea y en la pestaña Resultados de este mismo documento; la base de datos de propietarios (n = 80) se exporta en CSV o JSON desde esa pestaña.</p></div>
+      </div>
+    </section>
+
+    <!-- ===================== 07 ÉTICA Y PRESUPUESTO ===================== -->
+    <section class="tab-panel" id="etica" role="tabpanel" aria-labelledby="tab-etica">
+      <div class="wrap">
+        <div class="sec-head"><span class="sec-num">07</span><h3>Candados Éticos y Presupuesto Simulado</h3></div>
+        <div class="grid-2">
+          <article class="card card-pad accent-top">
+            <h4 class="card-title">Candados éticos y calidad de datos</h4>
+            <ul class="clean-list">
+              <li><strong>Protección de Datos Personales:</strong> Resguardo estricto de nombres, teléfonos y ubicaciones conforme a la LFPDPPP, empleando los registros exclusivamente para fines estadísticos.</li>
+              <li><strong>Veracidad Técnica Absoluta:</strong> Comunicación transparente de medidas reales (2.20 × 2.20 × 1.40 m), capacidad (4,800 L), alcance de garantía (5 años) y zonas con cargo de arrastre (Toluca).</li>
+              <li><strong>Neutralidad Muestral:</strong> Exclusión de familiares, conocidos o personal interno de OROMEX en la muestra de 80 encuestas para garantizar imparcialidad.</li>
+            </ul>
+            <div class="callout ok"><p><strong>Aplicado en el cuestionario en línea:</strong> no se solicitan nombres, teléfonos ni domicilios; cada respuesta se guarda únicamente con un folio anónimo y la fecha y hora de envío, y se usa solo para fines estadísticos.</p></div>
+          </article>
+          <article class="card card-pad accent-gold">
+            <h4 class="card-title">Presupuesto simulado del estudio (MXN)</h4>
+            <div class="table-wrap" style="margin-top:6px">
+              <table class="tbl">
+                <thead><tr><th>Partida</th><th class="r">Monto</th><th class="r">Participación</th></tr></thead>
+                <tbody>
+                  <tr><td>Pauta segmentada Facebook Ads (4 fraccionamientos)</td><td class="r"><strong>$1,400.00</strong></td><td class="r">28%</td></tr>
+                  <tr><td>Impresión de encuestas, credenciales y carpetas B2B</td><td class="r"><strong>$650.00</strong></td><td class="r">13%</td></tr>
+                  <tr><td>Viáticos, combustible y casetas (Cuautitlán / Toluca)</td><td class="r"><strong>$1,950.00</strong></td><td class="r">39%</td></tr>
+                  <tr><td>Incentivo muestral (bono descuento en filtro/instalación)</td><td class="r"><strong>$1,000.00</strong></td><td class="r">20%</td></tr>
+                  <tr><td>Software de tabulación y diseño (Google Forms / HTML)</td><td class="r"><strong>$0.00</strong></td><td class="r">0%</td></tr>
+                  <tr class="highlight-row"><td>INVERSIÓN TOTAL DEL PROYECTO</td><td class="r">$5,000.00 MXN</td><td class="r">100%</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="stack" aria-hidden="true"><i style="width:28%;background:#0B2239"></i><i style="width:13%;background:#2A6499"></i><i style="width:39%;background:#D9A43B"></i><i style="width:20%;background:#8FA6C4"></i></div>
+            <div class="legend">
+              <span class="legend-item"><i style="background:#0B2239"></i>Pauta Facebook 28%</span>
+              <span class="legend-item"><i style="background:#2A6499"></i>Impresión 13%</span>
+              <span class="legend-item"><i style="background:#D9A43B"></i>Viáticos 39%</span>
+              <span class="legend-item"><i style="background:#8FA6C4"></i>Incentivo 20%</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="wrap">
+      <div><strong>OROMEX</strong> — Infraestructura Hidráulica y Cisternas Prefabricadas</div>
+      <div>Villas Xaltipa, Cuautitlán, Estado de México · <span class="gold">Garantía Estructural de 5 Años</span></div>
+    </div>
+  </footer>
+
+  <!-- Modal de confirmación -->
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" aria-hidden="true">
+    <div class="modal-box">
+      <h3 id="modal-title">Confirmar</h3>
+      <p id="modal-text"></p>
+      <div class="btns">
+        <button class="btn btn-ghost" type="button" id="modal-cancel">Cancelar</button>
+        <button class="btn btn-danger" type="button" id="modal-ok">Eliminar</button>
+      </div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <input type="file" id="import-file" accept="application/json,.json" class="sr-only">
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1) CONFIGURACIÓN DEL ESTUDIO  ·  EDITA AQUÍ LAS PREGUNTAS
+     ------------------------------------------------------------
+     Todo el cuestionario (pestaña 05) y la tabulación (pestaña
+     Resultados) se generan automáticamente desde este bloque.
+     Cuando cambies las preguntas, edita solo este objeto.
+
+     Tipos de pregunta admitidos:
+       'single'  una sola opción (radio)       -> distribución y cruces
+       'multi'   varias opciones (casillas)    -> % de casos que marca cada opción
+       'scale'   escala numérica (range:[1,5]) -> media, mediana, desviación
+       'number'  número libre                  -> media, mínimo, máximo
+       'text'    respuesta abierta             -> lista de respuestas
+
+     Reglas para no perder datos ya captados:
+       · No cambies el `id` de una pregunta ni el `value` de una opción;
+         el `label` sí puedes modificarlo libremente.
+       · Si agregas o quitas preguntas, sube `version` en uno.
+       · `segmentQuestion` indica qué pregunta se usa para cruzar por zona.
+       · Cada indicador cuenta cuántas respuestas cayeron en `anyOf`.
+     ============================================================ */
+  const STUDY = {
+    target: 80,                       // meta total de la muestra
+    sync: { pollSeconds: 20 },        // frecuencia de sincronización cuando hay endpoint
+
+    survey: {
+      version: 1,
+      title: 'Encuesta de investigación de mercados — OROMEX',
+      intro: 'Estudio académico del Instituto Universitario en Formación Integral (UFI), Licenciatura en Negocios Internacionales, Grupo 401. Buscamos conocer la opinión de propietarios de vivienda sobre el abasto de agua y las cisternas prefabricadas de concreto.',
+      consent: [
+        'La participación es voluntaria y puedes salir en cualquier momento.',
+        'Las respuestas son anónimas: no se pide nombre, teléfono ni domicilio.',
+        'La información se usa exclusivamente con fines estadísticos, conforme a la LFPDPPP.',
+        'No hay respuestas correctas ni incorrectas.'
+      ],
+      segmentQuestion: 'q1',
+
+      questions: [
+        { id: 'q1', type: 'single', label: 'Ubicación de vivienda',
+          text: '¿En qué fraccionamiento reside?',
+          options: [
+            { value: 'galaxia',  label: 'Galaxia Cuautitlán', short: 'Galaxia' },
+            { value: 'bosques',  label: 'Bosques', short: 'Bosques' },
+            { value: 'floresta', label: 'La Floresta', short: 'Floresta' },
+            { value: 'xaltipa',  label: 'Villas Xaltipa', short: 'Xaltipa' }
+          ] },
+        { id: 'q2', type: 'single', label: 'Frecuencia de desabasto',
+          text: '¿Qué tan seguido sufre falta de agua o baja presión?',
+          options: [
+            { value: 'semanal',    label: 'Semanalmente' },
+            { value: 'quincenal',  label: 'Quincenalmente' },
+            { value: 'estiaje',    label: 'Solo en estiaje' },
+            { value: 'nunca',      label: 'Nunca' }
+          ] },
+        { id: 'q3', type: 'single', label: 'Infraestructura actual',
+          text: '¿Cuenta con cisterna subterránea actualmente?',
+          options: [
+            { value: 'si',     label: 'Sí' },
+            { value: 'tinaco', label: 'No, solo tinaco en azotea' }
+          ] },
+        { id: 'q4', type: 'single', label: 'Atributo decisivo',
+          text: '¿Qué valora más al contratar una cisterna?',
+          options: [
+            { value: 'cinco_dias', label: 'Obra en máximo 5 días' },
+            { value: 'sin_dano',   label: 'Cero daño estructural' },
+            { value: 'garantia',   label: 'Garantía escrita' },
+            { value: 'precio',     label: 'Precio' }
+          ] },
+        { id: 'q5', type: 'single', label: 'Conocimiento técnico',
+          text: '¿Sabía que una cisterna de concreto de 4,800 L cabe en casas tipo Krea sin dañar cimientos?',
+          options: [
+            { value: 'si', label: 'Sí lo sabía' },
+            { value: 'no', label: 'No lo sabía' }
+          ] },
+        { id: 'q6', type: 'single', label: 'Barrera principal',
+          text: '¿Por qué motivo aún no ha instalado cisterna?',
+          options: [
+            { value: 'liquidez', label: 'Liquidez de contado' },
+            { value: 'obras',    label: 'Miedo a obras largas' },
+            { value: 'proveedor', label: 'Falta de proveedor confiable' }
+          ] },
+        { id: 'q7', type: 'single', label: 'Aceptación de financiamiento', layout: 'list',
+          text: '¿Contrataría el paquete llave en mano con 65% anticipo y 35% al cierre a 3 MSI con tarjeta?',
+          options: [
+            { value: 'muy',      label: 'Muy probable' },
+            { value: 'probable', label: 'Probable' },
+            { value: 'poco',     label: 'Poco probable' },
+            { value: 'nada',     label: 'Nada probable' }
+          ] },
+        { id: 'q8', type: 'single', label: 'Sensibilidad tarifaria 2027', layout: 'list',
+          text: '¿Considera justo $63,000 MXN por el paquete todo incluido con 5 años de garantía?',
+          options: [
+            { value: 'totalmente', label: 'Totalmente justo' },
+            { value: 'justo_msi',  label: 'Justo con MSI' },
+            { value: 'elevado',    label: 'Un poco elevado' },
+            { value: 'muy_elevado', label: 'Muy elevado' }
+          ] }
+      ],
+
+      /* Indicadores del protocolo. `reference` es el valor de la
+         simulación (pestaña 04) y solo se usa como referencia visual. */
+      indicators: [
+        { id: 'escasez',    short: 'Escasez',     label: 'Presenta escasez o baja presión de agua',
+          question: 'q2', anyOf: ['semanal', 'quincenal', 'estiaje'], reference: 85.0 },
+        { id: 'cinco_dias', short: '5 días',      label: 'Valora la entrega en 5 días como factor #1',
+          question: 'q4', anyOf: ['cinco_dias'], reference: 82.5 },
+        { id: 'tarifa_2027', short: 'Tarifa 2027', label: 'Acepta ajuste tarifario 2027 ($63,000 MXN)',
+          question: 'q8', anyOf: ['totalmente', 'justo_msi'], reference: 72.5 },
+        /* El cuestionario actual no tiene una pregunta directa de "interés alto";
+           mientras no se agregue, se mide con la intención de compra más alta (q7 = Muy probable). */
+        { id: 'interes',    short: 'Interés',     label: 'Interés alto en cisterna de concreto 4,800 L',
+          question: 'q7', anyOf: ['muy'], reference: 67.5 },
+        { id: 'freno_65',   short: 'Freno 65%',   label: 'Freno actual: desembolso del 65% de contado',
+          question: 'q6', anyOf: ['liquidez'], reference: 62.5 },
+        { id: 'msi',        short: '3 MSI',       label: 'Contrataría usando 3 MSI con tarjeta',
+          question: 'q7', anyOf: ['muy', 'probable'], reference: 57.5 }
+      ]
+    }
+  };
+
+  /* ============================================================
+     2) UTILIDADES
+     ============================================================ */
+  const $ = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const icon = (name) => '<svg class="i" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  const fmt1 = (n) => (Math.round((Number(n) || 0) * 10) / 10).toFixed(1);
+  const fmtInt = (n) => new Intl.NumberFormat('es-MX').format(Math.round(Number(n) || 0));
+  const fmtDate = (iso) => { try { return new Date(iso).toLocaleString('es-MX', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }); } catch (e) { return String(iso); } };
+  const fmtClock = (d) => d.toLocaleTimeString('es-MX', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+  const uid = () => 'r' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+  const pct = (k, n) => (n > 0 ? (100 * k) / n : 0);
+  const slug = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 40);
+
+  /* Intervalo de confianza de Wilson al 95% para una proporción (en %) */
+  function wilson(k, n) {
+    if (!n) return [0, 0];
+    const z = 1.96, p = k / n, d = 1 + (z * z) / n;
+    const c = (p + (z * z) / (2 * n)) / d;
+    const h = (z * Math.sqrt((p * (1 - p)) / n + (z * z) / (4 * n * n))) / d;
+    return [100 * (c - h), 100 * (c + h)];
+  }
+  /* Margen de error máximo al 95% (peor caso, p = 0.5) */
+  const moe = (n) => (n > 0 ? 100 * 1.96 * Math.sqrt(0.25 / n) : 0);
+  const mean = (a) => (a.length ? a.reduce((s, x) => s + x, 0) / a.length : 0);
+  function median(a) { if (!a.length) return 0; const s = [...a].sort((x, y) => x - y), m = Math.floor(s.length / 2); return s.length % 2 ? s[m] : (s[m - 1] + s[m]) / 2; }
+  function stdev(a) { if (a.length < 2) return 0; const m = mean(a); return Math.sqrt(a.reduce((s, x) => s + (x - m) * (x - m), 0) / (a.length - 1)); }
+
+  let storageOK = true;
+  try { const k = '__oromex_test'; localStorage.setItem(k, '1'); localStorage.removeItem(k); } catch (e) { storageOK = false; }
+
+  /* ============================================================
+     3) ALMACENAMIENTO (localStorage del navegador)
+     ============================================================ */
+  const KEYS = { responses: 'oromex.survey.responses', notes: 'oromex.survey.notes', endpoint: 'oromex.survey.endpoint', draft: 'oromex.survey.draft' };
+  const Store = {
+    read(key, fallback) { try { const v = localStorage.getItem(key); return v ? JSON.parse(v) : fallback; } catch (e) { return fallback; } },
+    write(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch (e) { return false; } },
+    responses() { const list = Store.read(KEYS.responses, []); return Array.isArray(list) ? list.filter((r) => r && r.id) : []; },
+    save(list) { return Store.write(KEYS.responses, list); },
+    add(r) { const list = Store.responses(); list.push(r); Store.save(list); return r; },
+    update(id, patch) { const list = Store.responses(); const r = list.find((x) => x.id === id); if (r) Object.assign(r, patch); Store.save(list); return r; },
+    merge(incoming) {
+      /* Todo lo que viene del servidor ya está entregado: nunca se marca como pendiente
+         y, si una respuesta local pendiente ya aparece en el servidor, se da por enviada. */
+      const list = Store.responses();
+      const map = new Map(); list.forEach((r) => map.set(r.id, r));
+      let added = 0, changed = false;
+      incoming.forEach((r) => {
+        if (!r || !r.id || !r.answers) return;
+        const local = map.get(r.id);
+        if (local) { if (local._pending) { map.set(r.id, Object.assign({}, local, { _pending: false })); changed = true; } return; }
+        const clean = Object.assign({}, r, { _pending: false, _imported: true });
+        map.set(r.id, clean); added++; changed = true;
+      });
+      if (changed) Store.save([...map.values()]);
+      return added;
+    },
+    clear() { try { localStorage.removeItem(KEYS.responses); } catch (e) { /* sin almacenamiento */ } },
+    notes() { return Store.read(KEYS.notes, ''); },
+    endpoint() { return String(Store.read(KEYS.endpoint, '') || '').trim(); },
+    setEndpoint(url) { return Store.write(KEYS.endpoint, String(url || '').trim()); }
+  };
+
+  /* ============================================================
+     4) MOTOR DE ESTADÍSTICAS (funciones puras)
+     ============================================================ */
+  const optionLabel = (q, v) => { const o = (q.options || []).find((x) => x.value === v); return o ? o.label : (v === undefined || v === null || v === '' ? '—' : String(v)); };
+  const hasAnswer = (r, q) => { const v = r.answers ? r.answers[q.id] : undefined; if (Array.isArray(v)) return v.length > 0; return v !== undefined && v !== null && v !== ''; };
+  const hits = (v, anyOf) => Array.isArray(v) ? v.some((x) => anyOf.indexOf(x) !== -1) : anyOf.indexOf(v) !== -1;
+
+  function computeStats(responses, survey) {
+    const qs = survey.questions;
+    const segQ = qs.find((q) => q.id === survey.segmentQuestion) || null;
+    const n = responses.length;
+    const bySegment = {}, segShort = {}, segLabels = {};
+    if (segQ) segQ.options.forEach((o) => { bySegment[o.value] = { label: o.label, count: 0 }; segShort[o.value] = o.short || o.label; segLabels[o.value] = o.label; });
+    const segIds = Object.keys(bySegment);
+    const noSegment = { label: 'Sin dato de zona', count: 0 };
+    responses.forEach((r) => { const v = segQ && r.answers ? r.answers[segQ.id] : undefined; if (v !== undefined && bySegment[v]) bySegment[v].count++; else noSegment.count++; });
+
+    const questions = qs.map((q, idx) => {
+      const rs = responses.filter((r) => hasAnswer(r, q));
+      const item = { q, index: idx + 1, n: rs.length };
+      if (q.type === 'single' || q.type === 'multi') {
+        const counts = {}; q.options.forEach((o) => { counts[o.value] = 0; });
+        rs.forEach((r) => { const v = r.answers[q.id]; (Array.isArray(v) ? v : [v]).forEach((x) => { if (counts[x] === undefined) counts[x] = 0; counts[x]++; }); });
+        item.options = Object.keys(counts).map((v) => ({ value: v, label: optionLabel(q, v), count: counts[v], pct: pct(counts[v], item.n) }));
+        item.bySegment = {};
+        segIds.forEach((s) => {
+          const sub = rs.filter((r) => r.answers[segQ.id] === s);
+          const c = {}; q.options.forEach((o) => { c[o.value] = 0; });
+          sub.forEach((r) => { const v = r.answers[q.id]; (Array.isArray(v) ? v : [v]).forEach((x) => { if (c[x] === undefined) c[x] = 0; c[x]++; }); });
+          item.bySegment[s] = { n: sub.length, counts: c, short: segShort[s] };
+        });
+        item.segShort = segShort;
+        const sorted = [...item.options].sort((a, b) => b.count - a.count);
+        item.top = sorted[0]; item.second = sorted[1];
+      } else if (q.type === 'scale' || q.type === 'number') {
+        const vals = rs.map((r) => Number(r.answers[q.id])).filter((x) => !isNaN(x));
+        item.stats = { mean: mean(vals), median: median(vals), sd: stdev(vals), min: vals.length ? Math.min(...vals) : 0, max: vals.length ? Math.max(...vals) : 0 };
+        item.histogram = {};
+        if (q.type === 'scale') { const [lo, hi] = q.range || [1, 5]; for (let v = lo; v <= hi; v++) item.histogram[v] = 0; vals.forEach((v) => { item.histogram[v] = (item.histogram[v] || 0) + 1; }); }
+        item.values = vals;
+      } else {
+        item.answers = rs.map((r) => String(r.answers[q.id])).filter(Boolean);
+      }
+      return item;
+    });
+
+    const indicators = survey.indicators.map((ind, i) => {
+      const q = qs.find((x) => x.id === ind.question);
+      const qi = questions.find((x) => x.q.id === ind.question);
+      const valid = responses.filter((r) => q && hasAnswer(r, q));
+      let k = 0; valid.forEach((r) => { if (hits(r.answers[q.id], ind.anyOf)) k++; });
+      const bySeg = {};
+      segIds.forEach((s) => {
+        const sub = valid.filter((r) => r.answers[segQ.id] === s);
+        let ks = 0; sub.forEach((r) => { if (hits(r.answers[q.id], ind.anyOf)) ks++; });
+        bySeg[s] = { n: sub.length, k: ks, pct: pct(ks, sub.length) };
+      });
+      return Object.assign({}, ind, { index: i + 1, n: valid.length, k, pct: pct(k, valid.length), ci: wilson(k, valid.length), bySegment: bySeg, segLabels, segShort });
+    });
+
+    const pending = responses.filter((r) => r._pending).length;
+    return { n, bySegment, segIds, segQ, noSegment, questions, indicators, moe: moe(n), pending };
+  }
+
+  /* ============================================================
+     5) SINCRONIZACIÓN ENTRE DISPOSITIVOS (opcional)
+     ------------------------------------------------------------
+     Sin endpoint configurado, todo se guarda en este dispositivo.
+     Con un endpoint (Google Apps Script incluido en el paquete),
+     cada respuesta se envía y se descargan las de los demás.
+     Protocolo:  GET  ?action=list      -> { ok, responses:[...] }
+                 POST {action:'append', response} -> { ok, response }
+                 GET  ?action=ping      -> { ok, count }
+     ============================================================ */
+  const Sync = {
+    enabled() { return /^https?:\/\//i.test(Store.endpoint()); },
+    async list() {
+      const url = Store.endpoint() + (Store.endpoint().includes('?') ? '&' : '?') + 'action=list';
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      return data && Array.isArray(data.responses) ? data.responses : [];
+    },
+    async ping() {
+      const url = Store.endpoint() + (Store.endpoint().includes('?') ? '&' : '?') + 'action=ping';
+      const res = await fetch(url, { cache: 'no-store' });
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      return res.json();
+    },
+    async push(response) {
+      const url = Store.endpoint();
+      /* Se envía una copia limpia: las marcas internas (_pending, _imported) son locales
+         y no deben viajar al servidor. */
+      const clean = Object.assign({}, response); delete clean._pending; delete clean._imported;
+      const body = JSON.stringify({ action: 'append', response: clean });
+      /* text/plain evita el pre-vuelo CORS; si la respuesta no es legible,
+         se reenvía en modo opaco (el dato llega igual). */
+      try {
+        const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        return await res.json();
+      } catch (e) {
+        await fetch(url, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body });
+        return { ok: true, opaque: true };
+      }
+    },
+    /* Descarga la base remota y reenvía lo pendiente */
+    async flush() {
+      if (!this.enabled() || !navigator.onLine) return { added: 0, sent: 0 };
+      const added = Store.merge(await this.list());
+      const pending = Store.responses().filter((r) => r._pending);
+      let sent = 0;
+      for (const r of pending) { try { await this.push(r); Store.update(r.id, { _pending: false }); sent++; } catch (e) { break; } }
+      return { added, sent };
+    }
+  };
+
+  /* ============================================================
+     6) CUESTIONARIO EN LÍNEA (asistente paso a paso)
+     ============================================================ */
+  const QN = () => STUDY.survey.questions.length;
+  const TYPE_LABEL = { single: 'Opción única', multi: 'Opción múltiple', scale: 'Escala', number: 'Numérica', text: 'Abierta' };
+  const nz = (v) => (v === undefined || v === null ? '' : v);
+
+  const Form = {
+    state: null,
+    fresh() { this.state = { step: -1, answers: {}, startedAt: null, done: null }; },
+    saveDraft() {
+      const st = this.state; if (!st || st.step < 0 || st.step >= QN()) return;
+      try { sessionStorage.setItem(KEYS.draft, JSON.stringify({ step: st.step, answers: st.answers, startedAt: st.startedAt })); } catch (e) { /* sin almacenamiento de sesión */ }
+    },
+    loadDraft() {
+      try {
+        const d = JSON.parse(sessionStorage.getItem(KEYS.draft));
+        if (d && d.answers && d.step >= 0 && d.step < QN()) { this.state = { step: d.step, answers: d.answers, startedAt: d.startedAt || new Date().toISOString(), done: null }; return true; }
+      } catch (e) { /* borrador inválido */ }
+      return false;
+    },
+    clearDraft() { try { sessionStorage.removeItem(KEYS.draft); } catch (e) { /* sin almacenamiento de sesión */ } },
+    answered(q) {
+      const v = this.state.answers[q.id];
+      if (q.type === 'multi') return Array.isArray(v) && v.length > 0;
+      if (q.type === 'number') return v !== undefined && v !== '' && !isNaN(Number(v));
+      return v !== undefined && v !== null && v !== '';
+    },
+    set(qid, value) { this.state.answers[qid] = value; this.saveDraft(); }
+  };
+
+  function optionsHTML(q) {
+    const cur = Form.state.answers[q.id];
+    const radio = (v, label, on) => '<div class="opt"><input type="radio" name="' + q.id + '" id="' + q.id + '-' + v + '" value="' + esc(v) + '"' + (on ? ' checked' : '') + '><label for="' + q.id + '-' + v + '"><span class="dot"></span>' + esc(label) + '</label></div>';
+    if (q.type === 'multi') {
+      return '<div class="opts' + (q.layout === 'list' ? ' list' : '') + '">' + q.options.map((o) => {
+        const on = Array.isArray(cur) && cur.indexOf(o.value) !== -1;
+        return '<div class="opt multi"><input type="checkbox" name="' + q.id + '" id="' + q.id + '-' + o.value + '" value="' + esc(o.value) + '"' + (on ? ' checked' : '') + '><label for="' + q.id + '-' + o.value + '"><span class="dot"></span>' + esc(o.label) + '</label></div>';
+      }).join('') + '</div>';
+    }
+    if (q.type === 'scale') {
+      const lo = (q.range || [1, 5])[0], hi = (q.range || [1, 5])[1], cells = [];
+      for (let v = lo; v <= hi; v++) cells.push(radio(v, v, String(cur) === String(v)));
+      return '<div class="scale" role="radiogroup" aria-label="' + esc(q.text) + '">' + cells.join('') + '</div>' +
+        (q.endLabels ? '<div class="scale-ends"><span>' + esc(q.endLabels[0]) + '</span><span>' + esc(q.endLabels[1]) + '</span></div>' : '');
+    }
+    return '<div class="opts' + (q.layout === 'list' ? ' list' : '') + '" role="radiogroup" aria-label="' + esc(q.text) + '">' +
+      q.options.map((o) => radio(o.value, o.label, cur === o.value)).join('') + '</div>';
+  }
+
+  function hintText(q, answered) {
+    if (answered) return '';
+    if (q.required === false) return 'Pregunta opcional: puedes continuar sin responder.';
+    return (q.type === 'text' || q.type === 'number') ? 'Escribe tu respuesta para continuar.' : 'Selecciona una opción para continuar.';
+  }
+
+  function questionHTML(q, i) {
+    const n = QN(), answered = Form.answered(q), optional = q.required === false;
+    let body = '';
+    if (q.type === 'number') {
+      body = '<input class="field-input" type="number" inputmode="decimal" id="' + q.id + '" value="' + esc(nz(Form.state.answers[q.id])) + '"' +
+        (q.min != null ? ' min="' + q.min + '"' : '') + (q.max != null ? ' max="' + q.max + '"' : '') + (q.placeholder ? ' placeholder="' + esc(q.placeholder) + '"' : '') + '>';
+    } else if (q.type === 'text') {
+      body = '<textarea class="field-input" id="' + q.id + '" rows="3" placeholder="' + esc(q.placeholder || 'Escribe tu respuesta aquí…') + '">' + esc(nz(Form.state.answers[q.id])) + '</textarea>';
+    } else body = optionsHTML(q);
+    const dots = STUDY.survey.questions.map((_, j) => '<span class="dot-step' + (j < i ? ' done' : j === i ? ' active' : '') + '"></span>').join('');
+    return '<div class="wiz-head"><div class="wiz-meta"><span>Pregunta ' + (i + 1) + ' de ' + n + '</span><span>' + Math.round((i / n) * 100) + '% completado</span></div>' +
+      '<div class="wiz-dots" aria-hidden="true">' + dots + '</div></div>' +
+      '<div class="wiz-body"><div class="q-eyebrow">' + esc(q.label || '') + '</div><p class="q-text">' + esc(q.text) + '</p>' + (q.help ? '<p class="q-help">' + esc(q.help) + '</p>' : '') + body +
+      '<p class="hint' + (answered ? '' : ' err') + '" id="wiz-hint">' + hintText(q, answered) + '</p>' +
+      '<div class="wiz-nav"><button class="btn btn-ghost" type="button" data-prev>' + icon('arrow-left') + 'Anterior</button>' +
+      '<div class="right"><button class="btn btn-primary btn-lg" type="button" data-next' + (answered || optional ? '' : ' disabled') + '>' + (i === n - 1 ? 'Revisar respuestas' : 'Siguiente') + icon('arrow-right') + '</button></div></div></div>';
+  }
+
+  function introHTML() {
+    const s = STUDY.survey;
+    return '<div class="wiz-body"><div class="q-eyebrow">Consentimiento informado</div><h3 class="q-text" style="font-size:1.35rem">' + esc(s.title) + '</h3>' +
+      '<p class="q-help">' + esc(s.intro) + '</p><ul class="clean-list" style="margin-bottom:10px">' + s.consent.map((c) => '<li>' + esc(c) + '</li>').join('') + '</ul>' +
+      '<div class="wiz-nav"><span class="hint">' + icon('clock') + s.questions.length + ' preguntas · aprox. 3 minutos</span><div class="right"><button class="btn btn-gold btn-lg" type="button" data-start>Comenzar la encuesta' + icon('arrow-right') + '</button></div></div></div>';
+  }
+
+  const answerText = (q) => { const v = Form.state.answers[q.id]; return q.type === 'multi' ? ((v || []).map((x) => optionLabel(q, x)).join(', ') || '—') : optionLabel(q, v); };
+
+  function reviewHTML() {
+    const qs = STUDY.survey.questions;
+    return '<div class="wiz-head"><div class="wiz-meta"><span>Revisión</span><span>100% completado</span></div><div class="wiz-dots" aria-hidden="true">' + qs.map(() => '<span class="dot-step done"></span>').join('') + '</div></div>' +
+      '<div class="wiz-body"><div class="q-eyebrow">Antes de enviar</div><p class="q-text">Revisa tus respuestas</p><p class="q-help">Si algo está mal, pulsa «Cambiar» para volver a esa pregunta.</p>' +
+      '<div class="review">' + qs.map((q, i) => '<div class="review-item"><div><div class="q">' + (i + 1) + '. ' + esc(q.label || q.text) + '</div><b>' + esc(answerText(q)) + '</b></div><button type="button" data-jump="' + i + '">Cambiar</button></div>').join('') + '</div>' +
+      '<div class="wiz-nav"><button class="btn btn-ghost" type="button" data-prev>' + icon('arrow-left') + 'Anterior</button><div class="right"><button class="btn btn-gold btn-lg" type="button" data-submit>' + icon('check') + 'Enviar encuesta</button></div></div></div>';
+  }
+
+  function doneHTML() {
+    const d = Form.state.done || {}; const n = Store.responses().length; const sync = Sync.enabled();
+    const note = !storageOK ? 'Advertencia: este navegador no permite guardar datos; exporta la base desde Resultados.'
+      : sync ? (d.synced ? 'Respuesta sincronizada con la base compartida.' : 'Respuesta guardada en este dispositivo; se sincronizará automáticamente cuando haya conexión.')
+      : 'Respuesta guardada en este navegador. Exporta la base desde Resultados para respaldarla o llevarla a otro dispositivo.';
+    return '<div class="done"><div class="done-icon">' + icon('check') + '</div><div class="q-eyebrow" style="text-align:center">Encuesta registrada</div>' +
+      '<h3 class="q-text" style="text-align:center;font-size:1.35rem">¡Gracias por participar!</h3>' +
+      '<p class="q-help" style="text-align:center">Tus respuestas ya forman parte de la tabulación: <strong>' + n + '</strong> de ' + STUDY.target + ' encuestas registradas.</p>' +
+      (d.folio ? '<div class="folio">' + esc(d.folio) + '</div>' : '') +
+      '<div class="btns"><button class="btn btn-gold" type="button" data-again>' + icon('clipboard') + 'Aplicar otra encuesta</button>' +
+      '<button class="btn btn-primary" type="button" data-goto="resultados">' + icon('chart') + 'Ver resultados</button>' +
+      '<button class="btn btn-ghost" type="button" data-action="share">' + icon('share') + 'Compartir</button></div><p class="note">' + esc(note) + '</p></div>';
+  }
+
+  function renderSurvey() {
+    const root = $('#survey-root'); if (!root) return;
+    const st = Form.state, qs = STUDY.survey.questions;
+    if (!st || st.step < 0) root.innerHTML = introHTML();
+    else if (st.step < qs.length) root.innerHTML = questionHTML(qs[st.step], st.step);
+    else if (st.step === qs.length) root.innerHTML = reviewHTML();
+    else root.innerHTML = doneHTML();
+  }
+
+  function ensureWizardVisible() {
+    const w = $('#survey-root'); if (!w) return;
+    const bar = $('.tabs-bar'); const barBottom = bar ? bar.getBoundingClientRect().bottom : 0;
+    const top = w.getBoundingClientRect().top;
+    /* Si el asistente queda bajo la barra fija o demasiado abajo, se sube hasta dejarlo a la vista */
+    if (top < barBottom + 12 || top > window.innerHeight * 0.6) w.scrollIntoView({ block: 'start', behavior: 'smooth' });
+  }
+
+  function updateStepState(q) {
+    const answered = Form.answered(q); const hint = $('#wiz-hint'), next = $('[data-next]');
+    if (hint) { hint.textContent = hintText(q, answered); hint.classList.toggle('err', !answered); }
+    if (next) next.disabled = !(answered || q.required === false);
+  }
+
+  function submitSurvey() {
+    const st = Form.state; if (!st) return;
+    const list = Store.responses(); const now = new Date();
+    const r = { id: uid(), seq: list.length + 1, startedAt: st.startedAt, submittedAt: now.toISOString(), version: STUDY.survey.version, answers: JSON.parse(JSON.stringify(st.answers)) };
+    /* Folio ORX-AAAAMMDD-NNN con fecha local y consecutive por día (no por total),
+       para que no se repita cuando se fusionan respuestas de varios dispositivos. */
+    const day = '' + now.getFullYear() + String(now.getMonth() + 1).padStart(2, '0') + String(now.getDate()).padStart(2, '0');
+    const prev = list.map((x) => /^ORX-(\d{8})-(\d+)$/.exec(x.folio || '')).filter((m) => m && m[1] === day).map((m) => parseInt(m[2], 10));
+    r.seq = (prev.length ? Math.max.apply(null, prev) : 0) + 1;
+    r.folio = 'ORX-' + day + '-' + String(r.seq).padStart(3, '0');
+    if (Sync.enabled()) r._pending = true;
+    Store.add(r);
+    st.step = QN() + 1; st.done = { folio: r.folio, synced: false };
+    Form.clearDraft();
+    if (Sync.enabled()) {
+      Sync.push(r).then(() => { Store.update(r.id, { _pending: false }); st.done.synced = true; if (activeTab === 'encuesta') renderSurvey(); refreshDynamic(); }).catch(() => { /* queda pendiente; se reintenta en el próximo flush */ });
+    }
+    renderSurvey(); refreshDynamic(); ensureWizardVisible();
+  }
+
+  function renderSurveyReading() {
+    const root = $('#survey-reading'); if (!root) return;
+    const rows = STUDY.survey.questions.map((q, i) => {
+      const opts = q.options ? q.options.map((o) => esc(o.label)).join(' / ') : q.type === 'text' ? 'Respuesta abierta' : q.type === 'number' ? 'Número' : 'Escala de ' + (q.range || [1, 5]).join(' a ');
+      return '<tr><td class="c"><strong>' + (i + 1) + '</strong></td><td><strong>' + esc(q.label || '') + '.</strong> ' + esc(q.text) + '</td><td>' + opts + '</td><td class="c muted">' + (TYPE_LABEL[q.type] || q.type) + '</td></tr>';
+    }).join('');
+    root.innerHTML = '<div class="table-wrap" style="margin-top:0"><table class="tbl tbl-compact"><thead><tr><th class="c" style="width:44px">#</th><th>Pregunta</th><th>Opciones de respuesta</th><th class="c">Tipo</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="note">Listado generado automáticamente desde la configuración del cuestionario (versión v' + STUDY.survey.version + '); se actualiza al modificar las preguntas.</p>';
+  }
+
+  /* ============================================================
+     7) INTERPRETACIÓN ESTADÍSTICA EN VIVO
+     ============================================================ */
+  const SEG_COLORS = ['#0B2239', '#2A6499', '#8FA6C4', '#D9A43B', '#5A6A80', '#B7791F'];
+  const latest = (list) => list.reduce((a, r) => ((r.submittedAt || '') > (a.submittedAt || '') ? r : a), list[0]);
+  const quotaPerSegment = (S) => (S.segIds.length ? Math.ceil(STUDY.target / S.segIds.length) : STUDY.target);
+
+  function statusLineHTML() {
+    const sync = Sync.enabled(), list = Store.responses(), last = list.length ? latest(list) : null;
+    const dot = !storageOK ? 'err' : sync ? 'sync' : 'ok';
+    const label = !storageOK ? 'Almacenamiento no disponible: exporta la base antes de cerrar'
+      : sync ? (state.lastSync ? 'Sincronización activa · última actualización ' + fmtClock(state.lastSync) : 'Sincronización activa')
+      : 'Modo local: los datos se guardan en este navegador';
+    return '<span class="status-dot ' + dot + '"></span><span>' + esc(label) + (last ? ' · Último registro ' + fmtDate(last.submittedAt) : '') + '</span>';
+  }
+
+  function indicatorHTML(ind) {
+    const bars = Object.keys(ind.bySegment).map((s) => {
+      const b = ind.bySegment[s];
+      return '<div class="ind-bar"><span title="' + esc(ind.segLabels[s]) + '">' + esc(ind.segShort[s]) + '</span><div class="mini"><span class="mini-fill" style="--w:' + b.pct + '%"></span></div><b>' + (b.n ? fmt1(b.pct) + '%' : '—') + '</b></div>';
+    }).join('');
+    return '<article class="ind-card"><div class="ind-top"><span class="ind-code">I' + ind.index + '</span><span class="ind-ref">' + (ind.reference != null ? 'Ref. simulada ' + fmt1(ind.reference) + '%' : '') + '</span></div>' +
+      '<div class="ind-value">' + fmt1(ind.pct) + '<span>%</span></div><div class="ind-sub">' + ind.k + ' de ' + ind.n + ' respuestas · IC 95%: ' + fmt1(ind.ci[0]) + '–' + fmt1(ind.ci[1]) + '%</div>' +
+      '<div class="ind-label">' + esc(ind.label) + '</div><div class="ind-bars">' + bars + '</div></article>';
+  }
+
+  function groupedChart(S) {
+    const inds = S.indicators, segs = S.segIds; if (!inds.length || !segs.length) return '';
+    const W = 760, H = 300, padL = 40, padB = 58, padT = 20, padR = 12, plotW = W - padL - padR, plotH = H - padT - padB;
+    const gw = plotW / inds.length, bw = Math.min(28, Math.floor((gw - 18) / segs.length));
+    let grid = '';
+    [0, 25, 50, 75, 100].forEach((t) => { const y = padT + plotH * (1 - t / 100); grid += '<line x1="' + padL + '" x2="' + (W - padR) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#E2E8F0"/><text x="' + (padL - 7) + '" y="' + (y + 3.5).toFixed(1) + '" text-anchor="end" font-size="10" fill="#5A6A80">' + t + '</text>'; });
+    let bars = '';
+    inds.forEach((ind, i) => {
+      const gx = padL + i * gw;
+      segs.forEach((s, j) => {
+        const b = ind.bySegment[s]; const v = b.n ? b.pct : 0; const x = gx + 9 + j * (bw + 3); const h = plotH * v / 100; const y = padT + plotH - h;
+        bars += '<rect x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" width="' + bw + '" height="' + h.toFixed(1) + '" rx="3" fill="' + SEG_COLORS[j % SEG_COLORS.length] + '"><title>' + esc(ind.segLabels[s]) + ' — ' + esc(ind.short) + ': ' + fmt1(b.pct) + '% (n = ' + b.n + ')</title></rect>';
+        if (b.n) bars += '<text x="' + (x + bw / 2).toFixed(1) + '" y="' + (y - 4).toFixed(1) + '" text-anchor="middle" font-size="10" fill="#5A6A80">' + Math.round(v) + '</text>';
+      });
+      if (ind.reference != null) { const y = padT + plotH * (1 - ind.reference / 100); bars += '<line x1="' + (gx + 5).toFixed(1) + '" x2="' + (gx + gw - 6).toFixed(1) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '" stroke="#D9A43B" stroke-width="2" stroke-dasharray="5 4"/>'; }
+      bars += '<text x="' + (gx + gw / 2).toFixed(1) + '" y="' + (H - 36) + '" text-anchor="middle" font-size="12" font-weight="700" fill="#0B2239">' + esc(ind.short || 'I' + ind.index) + '</text>';
+      bars += '<text x="' + (gx + gw / 2).toFixed(1) + '" y="' + (H - 20) + '" text-anchor="middle" font-size="10" fill="#5A6A80">Total ' + fmt1(ind.pct) + '%</text>';
+    });
+    const legend = segs.map((s, j) => '<span class="legend-item"><i style="background:' + SEG_COLORS[j % SEG_COLORS.length] + '"></i>' + esc(S.bySegment[s].label) + ' (n = ' + S.bySegment[s].count + ')</span>').join('') +
+      '<span class="legend-item"><i class="ref"></i>Referencia simulada (pestaña 04)</span>';
+    return '<div class="legend">' + legend + '</div><div class="chart-wrap"><svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Indicadores por fraccionamiento">' + grid + bars + '</svg></div>' +
+      '<p class="note">Cada barra es el porcentaje dentro de su fraccionamiento; la línea punteada dorada marca el valor planteado en la simulación del protocolo.</p>';
+  }
+
+  function crossTable(it) {
+    const segs = Object.keys(it.bySegment); if (segs.length < 2) return '';
+    const head = '<tr><th>Opción</th>' + segs.map((s) => '<th class="c">' + esc(it.segShort[s]) + '<br><small>n = ' + it.bySegment[s].n + '</small></th>').join('') + '<th class="c">Total</th></tr>';
+    const cell = (c, p, strong) => '<td class="c">' + (strong ? '<strong>' + fmt1(p) + '%</strong>' : (c ? fmt1(p) + '%' : '—')) + '<div class="mini"><span class="mini-fill' + (strong ? ' gold' : '') + '" style="--w:' + p + '%"></span></div><small class="muted">(' + c + ')</small></td>';
+    const rows = it.options.map((o) => '<tr><td>' + esc(o.label) + '</td>' + segs.map((s) => { const c = it.bySegment[s]; return cell(c.counts[o.value] || 0, pct(c.counts[o.value] || 0, c.n), false); }).join('') + cell(o.count, o.pct, true) + '</tr>').join('');
+    return '<div class="table-wrap" style="margin-top:12px"><table class="tbl tbl-compact"><thead>' + head + '</thead><tbody>' + rows + '</tbody></table></div>';
+  }
+
+  function questionCard(it) {
+    const q = it.q;
+    const head = '<div class="q-head"><span class="q-idx">' + it.index + '</span><div><h3 class="card-title">' + esc(q.label || '') + '</h3><p class="q-text">' + esc(q.text) + '</p></div><span class="pill">n = ' + it.n + '</span></div>';
+    let body = '';
+    if (it.options) {
+      const max = Math.max.apply(null, it.options.map((o) => o.count));
+      body = it.options.map((o) => '<div class="bar-row"><div class="bar-label">' + esc(o.label) + '</div><div class="bar-track"><span class="bar-fill' + (o.count === max && max > 0 ? ' is-top' : '') + '" style="--w:' + o.pct + '%"></span></div><div class="bar-val">' + fmt1(o.pct) + '%<small>(' + o.count + ')</small></div></div>').join('');
+      if (q.type === 'single' || q.type === 'multi') body += crossTable(it);
+    } else if (it.stats) {
+      body = '<dl class="stat-dl"><div><dt>Media</dt><dd>' + fmt1(it.stats.mean) + '</dd></div><div><dt>Mediana</dt><dd>' + fmt1(it.stats.median) + '</dd></div><div><dt>Desv. estándar</dt><dd>' + fmt1(it.stats.sd) + '</dd></div><div><dt>Mín – Máx</dt><dd>' + fmt1(it.stats.min) + ' – ' + fmt1(it.stats.max) + '</dd></div></dl>';
+      if (it.histogram) body += '<div style="margin-top:12px">' + Object.keys(it.histogram).map((v) => '<div class="bar-row"><div class="bar-label">' + esc(v) + '</div><div class="bar-track"><span class="bar-fill" style="--w:' + pct(it.histogram[v], it.n) + '%"></span></div><div class="bar-val">' + fmt1(pct(it.histogram[v], it.n)) + '%<small>(' + it.histogram[v] + ')</small></div></div>').join('') + '</div>';
+    } else if (it.answers) {
+      body = it.answers.length ? '<div class="answers-list">' + it.answers.map((a) => '<span>' + esc(a) + '</span>').join('') + '</div>' : '<p class="note">Sin respuestas aún.</p>';
+    }
+    return '<article class="card card-pad q-card">' + head + body + '</article>';
+  }
+
+  function interpretation(S) {
+    const out = [], quota = quotaPerSegment(S);
+    const segParts = S.segIds.map((s) => esc(S.bySegment[s].label) + ' ' + S.bySegment[s].count + ' (' + fmt1(pct(S.bySegment[s].count, S.n)) + '%)');
+    const missing = S.segIds.filter((s) => S.bySegment[s].count < quota);
+    out.push('<p><b>Muestra.</b> Se han registrado <b>' + S.n + '</b> encuestas de una meta de ' + STUDY.target + ' (' + fmt1(pct(S.n, STUDY.target)) + '%). Composición: ' + segParts.join(', ') + '.' +
+      (missing.length ? ' Falta por completar la cuota de ' + quota + ' encuestas en: ' + missing.map((s) => esc(S.bySegment[s].label)).join(', ') + '.' : ' Las cuotas por fraccionamiento están completas.') + '</p>');
+    out.push('<p><b>Precisión.</b> Con n = ' + S.n + ', el margen de error máximo al 95% de confianza es de ±' + fmt1(S.moe) + ' puntos porcentuales' + (S.n < STUDY.target ? ', por lo que los resultados deben leerse como preliminares' : '') + '. El intervalo de confianza (IC) de cada indicador es el rango donde se espera el valor real de la población con 95% de probabilidad.</p>');
+    S.indicators.forEach((ind) => {
+      const segs = S.segIds.filter((s) => ind.bySegment[s].n > 0);
+      let s = '<p><b>I' + ind.index + ' · ' + esc(ind.label) + '.</b> ' + fmt1(ind.pct) + '% (' + ind.k + ' de ' + ind.n + '; IC 95%: ' + fmt1(ind.ci[0]) + '–' + fmt1(ind.ci[1]) + '%).';
+      if (segs.length > 1) {
+        const sorted = segs.slice().sort((a, b) => ind.bySegment[b].pct - ind.bySegment[a].pct); const hi = sorted[0], lo = sorted[sorted.length - 1];
+        if (hi !== lo && ind.bySegment[hi].pct !== ind.bySegment[lo].pct) s += ' La proporción más alta se registra en ' + esc(S.bySegment[hi].label) + ' (' + fmt1(ind.bySegment[hi].pct) + '%, n = ' + ind.bySegment[hi].n + ') y la más baja en ' + esc(S.bySegment[lo].label) + ' (' + fmt1(ind.bySegment[lo].pct) + '%, n = ' + ind.bySegment[lo].n + ').';
+      }
+      if (ind.reference != null) {
+        const diff = ind.pct - ind.reference;
+        s += ' Frente a la simulación del protocolo (' + fmt1(ind.reference) + '%), el dato de campo está ' + (Math.abs(diff) < 0.05 ? 'en el mismo nivel' : (diff > 0 ? fmt1(Math.abs(diff)) + ' puntos por encima' : fmt1(Math.abs(diff)) + ' puntos por debajo')) + '.';
+      }
+      out.push(s + '</p>');
+    });
+    S.questions.forEach((it) => {
+      const name = esc(it.q.label || it.q.text);
+      if (it.options && it.top) {
+        let s = '<p><b>P' + it.index + ' · ' + name + '.</b> La respuesta más frecuente es «' + esc(it.top.label) + '» (' + fmt1(it.top.pct) + '%, ' + it.top.count + ' de ' + it.n + ')';
+        if (it.second && it.second.count > 0) s += ', seguida de «' + esc(it.second.label) + '» (' + fmt1(it.second.pct) + '%)';
+        out.push(s + '.</p>');
+      } else if (it.stats) {
+        out.push('<p><b>P' + it.index + ' · ' + name + '.</b> Media ' + fmt1(it.stats.mean) + ', mediana ' + fmt1(it.stats.median) + ', desviación estándar ' + fmt1(it.stats.sd) + ' (mínimo ' + fmt1(it.stats.min) + ', máximo ' + fmt1(it.stats.max) + '; n = ' + it.n + ').</p>');
+      }
+    });
+    out.push('<p><b>Nota metodológica.</b> Los porcentajes se calculan sobre las respuestas válidas de cada pregunta y los cruces sobre los casos de cada fraccionamiento. Con menos de 30 casos por grupo, las diferencias entre fraccionamientos son indicativas, no concluyentes.</p>');
+    return out.join('');
+  }
+
+  function recordsHTML(responses, S) {
+    const qs = STUDY.survey.questions;
+    const rows = responses.slice().sort((a, b) => ((b.submittedAt || '') > (a.submittedAt || '') ? 1 : -1)).map((r) => '<tr><td class="nobrk">' + esc(r.folio || r.id) + '</td><td class="nobrk">' + esc(fmtDate(r.submittedAt)) + '</td>' +
+      qs.map((q) => { const v = r.answers ? r.answers[q.id] : undefined; return '<td>' + esc(Array.isArray(v) ? v.map((x) => optionLabel(q, x)).join(', ') : optionLabel(q, v)) + '</td>'; }).join('') + '</tr>').join('');
+    return '<details class="card card-pad panel" style="margin-top:16px" id="records-panel"><summary>Registros individuales (anónimos) · ' + responses.length + '</summary><div class="panel-body">' +
+      '<div class="table-wrap" style="margin-top:0"><table class="tbl tbl-compact"><thead><tr><th>Folio</th><th>Enviado</th>' + qs.map((q) => '<th title="' + esc(q.text) + '">P' + (qs.indexOf(q) + 1) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></div></details>';
+  }
+
+  function dataPanelHTML(S) {
+    return '<details class="card card-pad panel" style="margin-top:16px" id="data-panel"><summary>Gestión de datos y sincronización</summary><div class="panel-body"><div class="data-grid">' +
+      '<div><h4>Respaldo y exportación</h4><p>Las respuestas se guardan en el navegador de este dispositivo. Exporta la base con regularidad: el CSV se abre en Excel y el JSON permite importar la base en otro dispositivo.</p>' +
+      '<div class="btns" style="margin-top:10px"><button class="btn btn-ghost btn-sm" type="button" data-action="export-csv">' + icon('download') + 'CSV</button><button class="btn btn-ghost btn-sm" type="button" data-action="export-json">' + icon('download') + 'JSON</button><button class="btn btn-ghost btn-sm" type="button" data-action="import">' + icon('upload') + 'Importar JSON</button><button class="btn btn-danger btn-sm" type="button" data-action="clear">' + icon('trash') + 'Borrar todo</button></div>' +
+      '<p class="status-line"><span class="status-dot ' + (storageOK ? 'ok' : 'err') + '"></span>' + (storageOK ? 'Almacenamiento local disponible · ' + S.n + ' respuestas' + (S.pending ? ' · ' + S.pending + ' pendientes de sincronizar' : '') : 'Almacenamiento local no disponible') + '</p></div>' +
+      '<div><h4>Sincronización entre dispositivos (opcional)</h4><p>Para que las encuestas captadas en varios teléfonos o computadoras aparezcan en la misma tabulación, pega la URL de la app de Google Apps Script incluida en el paquete. Sin URL, todo funciona en modo local.</p>' +
+      '<p class="status-line" id="sync-status">' + statusLineHTML() + '</p>' +
+      '<div class="inline-fields"><input class="field-input" type="url" id="sync-endpoint" placeholder="https://script.google.com/macros/s/…/exec" value="' + esc(Store.endpoint()) + '"><button class="btn btn-ghost btn-sm" type="button" data-action="sync-test">Probar</button><button class="btn btn-primary btn-sm" type="button" data-action="sync-save">Guardar</button></div></div>' +
+      '</div></div></details>';
+  }
+
+  function emptyHTML() {
+    return '<div class="card empty"><div class="empty-icon">' + icon('inbox') + '</div><h3>Aún no hay respuestas registradas</h3><p>Los indicadores, gráficas y cruces aparecerán aquí en cuanto se envíe la primera encuesta. Puedes aplicarla tú mismo o compartir el enlace con los propietarios de los fraccionamientos.</p>' +
+      '<div class="btns"><button class="btn btn-gold" type="button" data-goto="encuesta">' + icon('clipboard') + 'Aplicar la primera encuesta</button><button class="btn btn-ghost" type="button" data-action="share">' + icon('share') + 'Compartir enlace</button></div></div>';
+  }
+
+  function renderResults() {
+    const root = $('#results-root'); if (!root) return;
+    const responses = Store.responses(); const S = computeStats(responses, STUDY.survey);
+    $('#results-status').innerHTML = statusLineHTML();
+    const open = $$('#results-root details[open]').map((d) => d.id);
+    if (!S.n) { root.innerHTML = emptyHTML() + dataPanelHTML(S); bindDataPanel(); return; }
+    const quota = quotaPerSegment(S); const last = latest(responses);
+    const segRows = S.segIds.map((s) => { const seg = S.bySegment[s]; return '<div class="seg-row"><span>' + esc(seg.label) + '</span><div class="mini"><span class="mini-fill" style="--w:' + Math.min(100, pct(seg.count, quota)) + '%"></span></div><b>' + seg.count + ' / ' + quota + '</b></div>'; }).join('') +
+      (S.noSegment.count ? '<div class="seg-row"><span>' + esc(S.noSegment.label) + '</span><div class="mini"><span class="mini-fill" style="--w:100%;background:#B42318"></span></div><b>' + S.noSegment.count + '</b></div>' : '');
+    const complete = S.segIds.filter((s) => S.bySegment[s].count >= quota).length;
+    let html = '<div class="grid-2">' +
+      '<article class="card card-pad"><h3 class="card-title">Composición de la muestra</h3><div class="status-flex"><div class="ring" style="--p:' + Math.min(100, pct(S.n, STUDY.target)) + '%"><div class="ring-in"><b>' + S.n + '</b><span>de ' + STUDY.target + '</span></div></div><div class="seg-list">' + segRows + '</div></div></article>' +
+      '<article class="card card-pad"><h3 class="card-title">Calidad de la medición</h3><dl class="stat-dl">' +
+      '<div><dt>Margen de error (95%)</dt><dd>±' + fmt1(S.moe) + ' pts</dd></div><div><dt>Cuotas completadas</dt><dd>' + complete + ' / ' + S.segIds.length + '</dd></div>' +
+      '<div><dt>Último registro</dt><dd style="font-size:.9rem">' + esc(fmtDate(last.submittedAt)) + '</dd></div><div><dt>Versión cuestionario</dt><dd>v' + STUDY.survey.version + '</dd></div></dl>' +
+      '<p class="note">El margen de error corresponde al peor caso (p = 0.5) para la muestra actual y disminuye al captar más encuestas. La cuota por fraccionamiento es de ' + quota + ' encuestas.</p></article></div>';
+    html += '<h3 class="sub-title">Indicadores del protocolo</h3><div class="ind-grid">' + S.indicators.map(indicatorHTML).join('') + '</div>';
+    html += '<article class="card card-pad" style="margin-top:16px"><h3 class="card-title">Indicadores por fraccionamiento (%)</h3>' + groupedChart(S) + '</article>';
+    html += '<h3 class="sub-title">Distribución de respuestas por pregunta</h3><div class="grid-2" style="margin-top:0">' + S.questions.map(questionCard).join('') + '</div>';
+    html += '<article class="card card-pad interpret" style="margin-top:16px"><h3 class="card-title">Interpretación automática</h3>' + interpretation(S) + '</article>';
+    html += '<article class="card card-pad" style="margin-top:16px"><h3 class="card-title">Notas del analista</h3><p class="note" style="margin-top:0">Espacio para tu propia lectura de los datos. El texto se guarda en este dispositivo y se incluye al imprimir o exportar.</p><textarea class="field-input" id="analyst-notes" placeholder="Ej.: el freno del 65% de anticipo se concentra en…">' + esc(Store.notes()) + '</textarea></article>';
+    html += recordsHTML(responses, S) + dataPanelHTML(S);
+    root.innerHTML = html;
+    open.forEach((id) => { const d = document.getElementById(id); if (d) d.open = true; });
+    bindDataPanel();
+  }
+
+  function bindDataPanel() { const s = $('#sync-status'); if (s) s.innerHTML = statusLineHTML(); }
+
+  /* ---------- Estado del levantamiento (Inicio) ---------- */
+  function renderStatus() {
+    const responses = Store.responses(); const S = computeStats(responses, STUDY.survey); const quota = quotaPerSegment(S);
+    const ring = $('#status-ring'); if (!ring) return;
+    ring.style.setProperty('--p', Math.min(100, pct(S.n, STUDY.target)) + '%');
+    $('#status-count').textContent = S.n; $('#status-target').textContent = 'de ' + STUDY.target;
+    $('#status-segs').innerHTML = S.segIds.map((s) => { const seg = S.bySegment[s]; return '<div class="seg-row"><span>' + esc(seg.label) + '</span><div class="mini"><span class="mini-fill" style="--w:' + Math.min(100, pct(seg.count, quota)) + '%"></span></div><b>' + seg.count + '/' + quota + '</b></div>'; }).join('');
+    const last = S.n ? latest(responses) : null;
+    $('#status-note').textContent = !S.n ? 'Aún no se ha registrado ninguna encuesta.' : 'Último registro: ' + fmtDate(last.submittedAt) + ' · Cuota por fraccionamiento: ' + quota + ' encuestas.';
+    $('#status-mode').innerHTML = statusLineHTML();
+  }
+
+  function refreshDynamic() {
+    const el = document.activeElement;
+    if (el && el !== document.body && $('#results-root') && $('#results-root').contains(el) && (el.tagName === 'TEXTAREA' || el.tagName === 'INPUT')) { state.pendingRefresh = true; return; }
+    const n = Store.responses().length; const b = $('#tab-badge'); b.textContent = n; b.classList.toggle('zero', n === 0);
+    if (activeTab === 'inicio') renderStatus();
+    if (activeTab === 'resultados') renderResults();
+    if (activeTab === 'encuesta' && Form.state && Form.state.step === QN() + 1) renderSurvey();
+  }
+
+  /* ============================================================
+     8) EXPORTAR / IMPORTAR / COMPARTIR
+     ============================================================ */
+  const csvCell = (v) => { const s = String(nz(v)); return /[",\r\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  const today = () => new Date().toISOString().slice(0, 10);
+  function buildCSV(list) {
+    const qs = STUDY.survey.questions;
+    const head = ['folio', 'id', 'fecha_envio', 'version_cuestionario'].concat(qs.map((q) => 'P' + (qs.indexOf(q) + 1) + '_' + slug(q.label || q.text)));
+    const rows = list.map((r) => [r.folio || '', r.id, r.submittedAt || '', r.version || ''].concat(qs.map((q) => { const v = r.answers ? r.answers[q.id] : undefined; return Array.isArray(v) ? v.map((x) => optionLabel(q, x)).join(' | ') : optionLabel(q, v); })));
+    return '\ufeff' + [head].concat(rows).map((row) => row.map(csvCell).join(',')).join('\r\n');
+  }
+  const exportJSON = () => ({ exportedAt: new Date().toISOString(), study: 'OROMEX · Investigación de Mercados y Escalamiento · UFI', surveyVersion: STUDY.survey.version, questions: STUDY.survey.questions, notes: Store.notes(), responses: Store.responses() });
+  function download(filename, content, type) {
+    const blob = new Blob([content], { type }); const url = URL.createObjectURL(blob); const a = document.createElement('a');
+    a.href = url; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+  function importJSON(file) {
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const data = JSON.parse(String(reader.result));
+        const list = Array.isArray(data) ? data : (data && Array.isArray(data.responses) ? data.responses : null);
+        if (!list) throw new Error('formato');
+        const added = Store.merge(list);
+        toast(added ? 'Se importaron ' + added + ' respuestas nuevas (' + (list.length - added) + ' duplicadas ignoradas).' : 'No hay respuestas nuevas que importar.', added ? 'ok' : '');
+        refreshDynamic();
+      } catch (e) { toast('No se pudo importar: el archivo no tiene el formato esperado.', 'err'); }
+    };
+    reader.onerror = () => toast('No se pudo leer el archivo.', 'err');
+    reader.readAsText(file);
+  }
+  const surveyURL = () => location.href.split('#')[0] + '#encuesta';
+  async function shareLink() {
+    const url = surveyURL(), title = 'Encuesta OROMEX · Investigación de Mercados UFI';
+    if (navigator.share) { try { await navigator.share({ title, text: 'Te invito a responder esta encuesta anónima (3 minutos).', url }); return; } catch (e) { if (e && e.name === 'AbortError') return; } }
+    try { await navigator.clipboard.writeText(url); toast('Enlace de la encuesta copiado. Pégalo en WhatsApp, Facebook o Messenger.', 'ok'); }
+    catch (e) { window.prompt('Copia este enlace:', url); }
+  }
+
+  /* ============================================================
+     9) PESTAÑAS, MODAL Y AVISOS
+     ============================================================ */
+  const TAB_IDS = ['inicio', 'planteamiento', 'objetivos', 'segmentos', 'metodologia', 'encuesta', 'resultados', 'cronograma', 'etica'];
+  const state = { activeTab: 'inicio', lastSync: null, pendingRefresh: false };
+  let activeTab = 'inicio';
+
+  function scrollTabIntoView(tab) {
+    const c = $('#tabs'); if (!c) return;
+    const cr = c.getBoundingClientRect(), tr = tab.getBoundingClientRect();
+    const delta = tr.left - cr.left - (cr.width - tr.width) / 2;
+    c.scrollTo({ left: Math.max(0, c.scrollLeft + delta), behavior: 'smooth' });
+  }
+  function scrollToContent() {
+    const bar = $('.tabs-bar'); if (!bar) return;
+    window.scrollTo(0, Math.max(0, bar.getBoundingClientRect().top + window.pageYOffset - 1));
+  }
+  function showTab(id, fromHash) {
+    if (TAB_IDS.indexOf(id) === -1) id = 'inicio';
+    const bar = $('.tabs-bar'); const wasStuck = bar && bar.getBoundingClientRect().top < 0;
+    activeTab = id;
+    $$('.tab').forEach((t) => { const on = t.dataset.tab === id; t.classList.toggle('active', on); t.setAttribute('aria-selected', on ? 'true' : 'false'); t.tabIndex = on ? 0 : -1; if (on) scrollTabIntoView(t); });
+    $$('.tab-panel').forEach((p) => p.classList.toggle('active', p.id === id));
+    if (id === 'encuesta') { renderSurvey(); renderSurveyReading(); }
+    if (id === 'resultados') { renderResults(); if (Sync.enabled()) Sync.flush().then(synced).catch(() => {}); }
+    if (id === 'inicio') renderStatus();
+    if (!fromHash && location.hash !== '#' + id) { try { history.pushState(null, '', '#' + id); } catch (e) { location.hash = id; } }
+    /* Si la cabecera ya quedó fuera de vista, lleva el contenido al inicio, bajo la barra fija */
+    if (wasStuck) window.scrollTo(0, bar.getBoundingClientRect().top + window.pageYOffset);
+  }
+  function synced(res) {
+    state.lastSync = new Date();
+    if (res && (res.added || res.sent)) { refreshDynamic(); return; }
+    if (activeTab === 'resultados') { const s = $('#results-status'); if (s) s.innerHTML = statusLineHTML(); bindDataPanel(); }
+    if (activeTab === 'inicio') renderStatus();
+  }
+  function pollSync() { if (Sync.enabled() && navigator.onLine) Sync.flush().then(synced).catch(() => {}); }
+
+  let modalOk = null;
+  function openModal(opts) { modalOk = opts.onOk; $('#modal-title').textContent = opts.title; $('#modal-text').textContent = opts.text; $('#modal-ok').textContent = opts.okLabel || 'Aceptar'; $('#modal').classList.add('open'); $('#modal').setAttribute('aria-hidden', 'false'); $('#modal-ok').focus(); }
+  function closeModal() { $('#modal').classList.remove('open'); $('#modal').setAttribute('aria-hidden', 'true'); modalOk = null; }
+  let toastTimer = null;
+  function toast(msg, kind) { const t = $('#toast'); t.textContent = msg; t.className = 'toast show' + (kind ? ' ' + kind : ''); clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = 'toast'; }, 3600); }
+
+  async function testSync() {
+    const url = $('#sync-endpoint').value.trim(); const s = $('#sync-status');
+    if (!/^https?:\/\//i.test(url)) { if (s) s.innerHTML = '<span class="status-dot err"></span><span>Escribe una URL válida (https://…)</span>'; return; }
+    if (s) s.innerHTML = '<span class="status-dot sync"></span><span>Probando conexión…</span>';
+    try { Store.setEndpoint(url); const r = await Sync.ping(); await Sync.flush(); state.lastSync = new Date(); toast(r && r.count != null ? 'Conexión correcta: el servidor tiene ' + r.count + ' respuestas.' : 'Conexión correcta.', 'ok'); refreshDynamic(); }
+    catch (e) { if (s) s.innerHTML = '<span class="status-dot err"></span><span>No se pudo conectar con el servidor</span>'; toast('No se pudo conectar. Revisa la URL y que la app esté desplegada para «cualquier usuario».', 'err'); }
+  }
+  function saveSync() { const url = $('#sync-endpoint').value.trim(); Store.setEndpoint(url); toast(url ? 'Configuración guardada: sincronización activa.' : 'Configuración guardada: modo local.', 'ok'); if (url) testSync(); else refreshDynamic(); }
+
+  /* ============================================================
+     10) EVENTOS E INICIO
+     ============================================================ */
+  function bindEvents() {
+    $('#tabs').addEventListener('click', (e) => { const t = e.target.closest('.tab'); if (t) showTab(t.dataset.tab); });
+    $('#tabs').addEventListener('keydown', (e) => {
+      const keys = ['ArrowRight', 'ArrowLeft', 'Home', 'End']; if (keys.indexOf(e.key) === -1) return;
+      const tabs = $$('.tab'); let i = tabs.findIndex((t) => t.dataset.tab === activeTab);
+      i = e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : (i + (e.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      e.preventDefault(); showTab(tabs[i].dataset.tab); tabs[i].focus();
+    });
+    window.addEventListener('hashchange', () => showTab((location.hash || '').replace('#', ''), true));
+    window.addEventListener('popstate', () => showTab((location.hash || '').replace('#', ''), true));
+
+    /* Enlaces y botones globales (ir a pestaña, compartir, exportar…) */
+    document.addEventListener('click', (e) => {
+      const b = e.target instanceof Element ? e.target.closest('[data-goto],[data-action]') : null; if (!b) return;
+      if (b.dataset.goto) { e.preventDefault(); showTab(b.dataset.goto); return; }
+      switch (b.dataset.action) {
+        case 'share': e.preventDefault(); shareLink(); break;
+        case 'refresh': if (Sync.enabled()) Sync.flush().then(synced).catch(() => toast('No se pudo conectar con el servidor de sincronización.', 'err')); else { refreshDynamic(); toast('Datos actualizados.', 'ok'); } break;
+        case 'export-csv': download('oromex_encuestas_' + today() + '.csv', buildCSV(Store.responses()), 'text/csv;charset=utf-8'); toast('CSV exportado (' + Store.responses().length + ' respuestas).', 'ok'); break;
+        case 'export-json': download('oromex_encuestas_' + today() + '.json', JSON.stringify(exportJSON(), null, 2), 'application/json'); toast('Respaldo JSON exportado.', 'ok'); break;
+        case 'import': $('#import-file').click(); break;
+        case 'clear': {
+          const n = Store.responses().length;
+          openModal({ title: '¿Eliminar todas las respuestas?', text: 'Se borrarán ' + n + ' encuestas guardadas en este navegador. Esta acción no se puede deshacer; exporta la base antes de continuar.', okLabel: 'Eliminar todo', onOk: () => { Store.clear(); closeModal(); refreshDynamic(); toast('Base de datos eliminada.', 'ok'); } });
+          break;
+        }
+        case 'print': window.print(); break;
+        case 'sync-test': testSync(); break;
+        case 'sync-save': saveSync(); break;
+      }
+    });
+    $('#modal-cancel').addEventListener('click', closeModal);
+    $('#modal').addEventListener('click', (e) => { if (e.target === $('#modal')) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && $('#modal').classList.contains('open')) closeModal(); });
+    $('#modal-ok').addEventListener('click', () => { if (modalOk) modalOk(); });
+    $('#import-file').addEventListener('change', (e) => { const f = e.target.files && e.target.files[0]; if (f) importJSON(f); e.target.value = ''; });
+
+    /* Notas del analista */
+    let notesTimer = null;
+    document.addEventListener('input', (e) => { if (e.target && e.target.id === 'analyst-notes') { clearTimeout(notesTimer); notesTimer = setTimeout(() => Store.write(KEYS.notes, e.target.value), 300); } });
+    document.addEventListener('focusout', (e) => { if (state.pendingRefresh && e.target && $('#results-root') && $('#results-root').contains(e.target)) { state.pendingRefresh = false; setTimeout(refreshDynamic, 50); } });
+
+    /* Asistente de encuesta */
+    const root = $('#survey-root');
+    root.addEventListener('click', (e) => {
+      const b = e.target.closest('button'); if (!b) return;
+      const st = Form.state;
+      if (b.hasAttribute('data-start') || b.hasAttribute('data-again')) { Form.fresh(); Form.state.step = 0; Form.state.startedAt = new Date().toISOString(); Form.saveDraft(); renderSurvey(); ensureWizardVisible(); return; }
+      if (!st) return;
+      if (b.hasAttribute('data-next')) { const q = STUDY.survey.questions[st.step]; if (q && (Form.answered(q) || q.required === false)) { st.step++; Form.saveDraft(); renderSurvey(); ensureWizardVisible(); } }
+      else if (b.hasAttribute('data-prev')) { st.step--; Form.saveDraft(); renderSurvey(); }
+      else if (b.hasAttribute('data-jump')) { st.step = Number(b.getAttribute('data-jump')); renderSurvey(); ensureWizardVisible(); }
+      else if (b.hasAttribute('data-submit')) submitSurvey();
+    });
+    root.addEventListener('change', (e) => {
+      const el = e.target, st = Form.state; if (!st || st.step < 0) return;
+      const q = STUDY.survey.questions[st.step]; if (!q || el.name !== q.id) return;
+      Form.set(q.id, el.type === 'checkbox' ? $$('input[name="' + q.id + '"]:checked', root).map((x) => x.value) : el.value);
+      updateStepState(q);
+    });
+    root.addEventListener('input', (e) => {
+      const el = e.target, st = Form.state; if (!st || st.step < 0) return;
+      const q = STUDY.survey.questions[st.step]; if (!q || el.id !== q.id || (q.type !== 'text' && q.type !== 'number')) return;
+      Form.set(q.id, el.value); updateStepState(q);
+    });
+    root.addEventListener('keydown', (e) => {
+      if (e.key !== 'Enter' || e.target.tagName === 'TEXTAREA' || e.target.tagName === 'BUTTON') return;
+      const st = Form.state; if (!st || st.step < 0 || st.step >= QN()) return;
+      const q = STUDY.survey.questions[st.step];
+      if (Form.answered(q)) { e.preventDefault(); st.step++; Form.saveDraft(); renderSurvey(); ensureWizardVisible(); }
+    });
+  }
+
+  function init() {
+    if (!storageOK) { const b = $('#storage-banner'); b.textContent = 'Este navegador está bloqueando el almacenamiento local (modo privado o restricciones). Las respuestas no se conservarán al cerrar la página: expórtalas desde Resultados.'; b.classList.add('show'); }
+    $('#status-target').textContent = 'de ' + STUDY.target;
+    if (!Form.loadDraft()) Form.state = null;
+    bindEvents();
+    const id = (location.hash || '').replace('#', '');
+    showTab(id || 'inicio', true);
+    if (id) setTimeout(scrollToContent, 50);
+    renderSurveyReading();
+    refreshDynamic();
+    if (Sync.enabled()) Sync.flush().then(synced).catch(() => {});
+    setInterval(pollSync, Math.max(10, STUDY.sync.pollSeconds) * 1000);
+    /* API mínimo para pruebas o usos avanzados desde la consola */
+    window.OROMEX = { STUDY, Store, computeStats, showTab, Sync };
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init); else init();
+})();
+</script>
+</body>
+</html>
